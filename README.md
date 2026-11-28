@@ -45,11 +45,11 @@ All versions and what changed in each are on the
 The number pad walks (**8** north, **2** south and so on, **5** looks, **-** up and **+** down).
 A key you have set yourself in Mudlet stays yours.
 
-HP and SP gains scroll in green and losses in red. Rapid changes of the same sign are added up,
-and each number fades after about two seconds. By default they move right inside the gauges,
-alongside the centered current and maximum values. Use `zui vitals inside` or `zui vitals outside` to set
-placement and `zui vitals up|down|left|right` to set direction. Outside and up floats above
-the gauges. The other outside directions use a separate row below them.
+HP and SP gains scroll in green and losses in red. Bigger changes relative to your maximum HP or
+SP appear in larger text. Rapid changes of the same sign are added up, and each number fades after
+about two seconds. By default they move right inside the gauges. Use `zui vitals inside` or
+`zui vitals outside` to set placement and `zui vitals up|down|left|right` to set direction.
+Outside and up floats above the gauges. The other outside directions use a separate row below them.
 
 ## Map and exploring
 
@@ -102,7 +102,8 @@ More: `zui help walking`.
 ### Flying and under water
 
 The map follows you into the air and under the sea, over the room or square below (above) you,
-and shows how high or deep you are.
+and shows how high or deep you are. A walk started from the map lands or surfaces first.
+Planned steps check the exits at each height or depth.
 
 - A way only the air or the sea has (Xytherix's island, west at high above its cliff) is learned
   the first time you take it, and `goto` and runs use it while you can fly or breathe there.
@@ -124,6 +125,7 @@ stop from wherever you are, but walking on and fighting stay with you.
   something there. `zrun save` keeps it.
 - `zrun info` lists every stop with what you know of its monsters. `zrun go 3` or
   `zrun go orc` walks to a stop.
+- `zrun return` walks back to your current stop after a detour or resurrection and keeps your progress there.
 - `zrun info <run>` sums a run up before you take it: its areas, how many moves a round takes,
   guards on the way, every monster with exp, fight time, weakest resist and dangers, a difficulty
   once you have considered enough of them, and your own finished rounds (time, exp, deaths).
@@ -178,6 +180,7 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 
 - **Loadouts** decide what the number pad casts: **\*** attacks, **shift+\*** opens a fight,
   **.** rebuffs, **ctrl+.** heals. Build one with `zload build`. Each reinc can have several.
+  Rebuff sends the next missing buff immediately unless that spell or skill is already underway.
   The builder suggests repeatable attacks, direct heals and compatible buffs for yourself.
   It also lists situational abilities for manual selection.
 - **Worth the cast:** `zload vuln golden spear 1M party 300k` casts a vulnerability first on
@@ -230,7 +233,9 @@ More: `zui help selling` and `zui help chests`.
   have no greater or stun protection at all.
   **STATS** shows your score, and
   **SESSION** this session's exp, kills, deaths, the reboot and the time of day.
-- The status bar shows when you are stunned, poisoned or scarred.
+- The status bar puts **YOU STUNNED** in red and **TARGET STUNNED** in amber ahead of the fight
+  details. Stun and recovery messages are highlighted in the main window. The bar also shows
+  poison and scars.
 - `zui layout` rearranges the cards, map and chat around the main window. A card is only as
   tall as what it shows, and the map or chat takes the rest (`zui layout fit off` to turn it off).
 
