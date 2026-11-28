@@ -134,6 +134,10 @@ stop from wherever you are, but walking on and fighting stay with you.
 - If a guard that stopped you before stands in the way to the next stop, the first press warns
   you. Guards that let only some races or guilds through are learned per character.
 - `zrun end castle` (or any place) chooses where the round ends.
+- `zrun chain ogres,orcs,cave` loads the first run. At each last stop, **numpad /** walks to
+  stop 1 of the next run, then wraps back to the first run after the last. The chain takes
+  precedence over each run's end destination. `zrun chain` shows the rotation and
+  `zrun chain off` leaves the current run loaded and restores its usual ending.
 - To grow a run, load it and type `zrun extend`. Then play on as when recording: **numpad /**
   makes the room you're in a stop, and what you kill is added to it. `zrun extend off` ends it.
 - Change a stop from anywhere by its number: `zrun 14 note rest here`, `zrun 14 kill orc 2`.
