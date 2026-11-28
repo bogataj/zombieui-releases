@@ -107,8 +107,8 @@ and shows how high or deep you are.
 - A way only the air or the sea has (Xytherix's island, west at high above its cliff) is learned
   the first time you take it, and `goto` and runs use it while you can fly or breathe there.
 - With water walking up (or a race that goes over water), routes cross water on foot. With
-  flight (a race that flies, or the spell with time left for the way), routes over the outworld
-  fly when that is shorter than walking, over water too.
+  flight (a race that flies, worn mechanical wings, or a spell with time left), routes over the
+  outworld fly when that is shorter than walking, over water too.
 - If the rest of a way needs flight or breathing you don't have now, the walk goes as far as it
   can and stops. It says what is missing, with a link to cast the spell if you know it.
 
