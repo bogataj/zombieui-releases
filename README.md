@@ -45,6 +45,12 @@ All versions and what changed in each are on the
 The number pad walks (**8** north, **2** south and so on, **5** looks, **-** up and **+** down).
 A key you have set yourself in Mudlet stays yours.
 
+HP and SP gains scroll in green and losses in red. Rapid changes of the same sign are added up,
+and each number fades after about two seconds. By default they move right inside the gauges,
+alongside the centered current and maximum values. Use `zui vitals inside` or `zui vitals outside` to set
+placement and `zui vitals up|down|left|right` to set direction. Outside and up floats above
+the gauges. The other outside directions use a separate row below them.
+
 ## Map and exploring
 
 ZombieMUD sends no map data, so ZombieUI reads every room from the game's text. With
@@ -65,6 +71,9 @@ button shows the city's own plan with you on it.
   `goto savannah 5 3` walks to a square.
 - **Rooms that change:** some areas, like ZombieCity's graveyard, describe a room differently
   on every visit. They are mapped by position. `zmap vary on` marks another such area.
+- **Hidden exits:** a way out a room doesn't list is mapped when you type it with a movement
+  word (`enter cave`, `climb tree`, `squeeze through`). For anything else, such as `pull lever`
+  or `press opal`, use `zmap via <command>`. It sends the command and links where it leads.
 
 More: `zui help map`.
 
@@ -89,6 +98,19 @@ More: `zui help map`.
 - `zwalk 3n2e` walks a path of your own while mapping.
 
 More: `zui help walking`.
+
+### Flying and under water
+
+The map follows you into the air and under the sea, over the room or square below (above) you,
+and shows how high or deep you are.
+
+- A way only the air or the sea has (Xytherix's island, west at high above its cliff) is learned
+  the first time you take it, and `goto` and runs use it while you can fly or breathe there.
+- With water walking up (or a race that goes over water), routes cross water on foot. With
+  flight (a race that flies, or the spell with time left for the way), routes over the outworld
+  fly when that is shorter than walking, over water too.
+- If the rest of a way needs flight or breathing you don't have now, the walk goes as far as it
+  can and stops. It says what is missing, with a link to cast the spell if you know it.
 
 ## Runs
 
@@ -126,6 +148,27 @@ stop from wherever you are, but walking on and fighting stay with you.
 - After a few rounds, `zrun info` names the stops that give the least exp for their time.
 
 More: `zrun help`.
+
+### Necropolis
+
+Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one floor's rooms.
+
+- `znecro 4` sweeps floor 4 (1 is the top). While a sweep is on, the run keys drive it:
+  **numpad /** walks on, one room at a time, until a room has a monster. Away from the floor,
+  it walks you there first.
+- **shift+numpad /** backs off along the way you came, through the rooms you cleared
+  (`znecro back 8` sets how far). **ctrl+numpad /** leaves the pyramid. Stand on a castle's
+  square and type `znecro escape here` to have it walk you into that castle.
+- Only the randomly made monsters count: the walk passes the area's own NPCs (the navigator,
+  the guild masters, Vulcthay's court), and the random ones aren't stored in your NPC
+  knowledge, since none of them is ever met again.
+- Each monster in the room listing shows its rank and what it does. The RUN card lists who is
+  after you: a monster that arrives in a puff of smoke comes back to you by magic for a while,
+  however far you back off, and the card counts that time down. One that follows your trail
+  can be lost by backing off. The map tints the rooms you have seen by their strongest monster.
+  A room can refill 20 to 30 minutes after it loaded, so an empty room stays green only until
+  it could have refilled. The card counts the floor's rooms that may have refilled by now.
+- `znecro off` gives the run keys back to `zrun`. More: `znecro help`.
 
 ## Fighting
 
