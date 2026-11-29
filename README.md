@@ -161,8 +161,8 @@ More: `zrun help`.
 Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one floor's rooms.
 
 - `znecro 4` sweeps floor 4 (1 is the top). While a sweep is on, the run keys drive it:
-  **numpad /** walks on, one room at a time, until a room has a monster. Away from the floor,
-  it walks you there first.
+  **numpad /** walks on, one room at a time, until it finds an ordinary monster. Away from
+  the floor, it walks you there first. A sweep passes through rooms with named monsters.
 - **shift+numpad /** backs off along the way you came, through the rooms you cleared
   (`znecro back 8` sets how far). **ctrl+numpad /** leaves the pyramid. Stand on a castle's
   square and type `znecro escape here` to have it walk you into that castle.
@@ -209,7 +209,10 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   340 more. `zshort` lists those your reinc has.
 - **Loot:** `zloot on` puts loot away and deals with corpses after your kills
   (`zloot into bag`, `zloot corpse tin`, or `zloot corpse tineat` to eat the can too). Your party's arrows go back to them.
-- **Warnings:** `zwarn on` warns when the monster you fight starts a spell.
+- `zwarn on` highlights the start of an enemy spell or skill in the combat log and shows
+  **FOE SPELL** or **FOE SKILL** in the vitals bar. Fleeting Auguries can reveal the name.
+- During a fight, the vitals bar highlights **TIRED** and worse fatigue. It also distinguishes
+  **STUN ATTEMPT** from **YOU STUNNED**.
 - **Magic words** in casts are shown as the spell's name (`zwords off` keeps the game's).
 
 More: `zui help fighting` and `zui help targets`.
