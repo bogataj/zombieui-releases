@@ -190,10 +190,13 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   monsters skip the steps they aren't worth, and one never killed counts as big. The target
   chip shows the next step. `zrun vuln never` or `zrun open 500k` changes it for one run.
 - **Monster exp:** in a party, even a party of one, ZombieUI reads `party kills` after each kill.
-  It lists what a monster is worth before your race's exp rate, unfamiliar-opponent bonuses
-  and exp events. NPC lines, run stops, `zrun info` and the exp limits use that value. Before
-  a monster has been in the list, they use what you last gained for it, marked `~` or
-  "gained".
+  It lists what a monster is worth before your race's exp rate and unfamiliar-opponent
+  bonuses. NPC lines, run stops, `zrun info` and the exp limits use that value. Before a
+  monster has been in the list, they use what you usually gain for it, marked `~` or
+  "gained". Kills during an exp event are kept apart.
+- **Turbo spawns:** a turbo looks like any other of its kind but is worth two or more times
+  the exp. ZombieUI tells you when a kill was one ("Turbo spawn: ... gave 165k exp, usually
+  75k."), and a monster's exp is its usual one, never a turbo's. `znpc` counts the turbos seen.
 - **Chains:** the game's own `chain` command is followed. When it starts the next spell or skill
   by itself, the status bar names that one, and **\*** doesn't send an opener your chain
   already started. `zui setup` turns on `set nomore on` so your chain list can be read whole.
