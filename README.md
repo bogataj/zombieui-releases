@@ -130,7 +130,7 @@ stop from wherever you are, but walking on and fighting stay with you.
   guards on the way, every monster with exp, fight time, weakest resist and dangers, a difficulty
   once you have considered enough of them, and your own finished rounds (time, exp, deaths).
 - `zrun danger captain stun` notes what a monster does (stun, aggro, hunts, summons, poison,
-  blind, party) at every stop it is a target. The tags go along when you share the run.
+  blind, hits, party) at every stop it is a target. The tags go along when you share the run.
 - `zrun optional captain` marks a monster you may leave standing, such as one that is too hard
   to fight solo.
 - If a guard that stopped you before stands in the way to the next stop, the first press warns
@@ -219,6 +219,15 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   (`zloot into bag`, `zloot corpse tin`, or `zloot corpse tineat` to eat the can too). Your party's arrows go back to them.
 - `zwarn on` highlights the start of an enemy spell or skill in the combat log and shows
   **FOE SPELL** or **FOE SKILL** in the vitals bar. Fleeting Auguries can reveal the name.
+- ZombieUI learns each monster's attacks, debuffs and major heals from its magic words and
+  combat messages. Past casts can suggest a spell's name and time a second warning before
+  it lands. A monster whose only known spells are heals gets a dim warning.
+- With Loc Ecsuram up, the warning can suggest when to press absence or reaction.
+  Both the warning and `zdef` pick reaction for an incoming area spell.
+- `znpc <monster>` shows learned spells, skills and special hits, including their damage when
+  it can be measured from your HP readings. Prompt, short score and monitor readings all
+  count. Hits that took at least a quarter of your max HP are marked "hits hard" in room
+  listings and runs.
 - During a fight, the vitals bar highlights **TIRED** and worse fatigue. It also distinguishes
   **STUN ATTEMPT** from **YOU STUNNED**.
 - **Magic words** in casts are shown as the spell's name (`zwords off` keeps the game's).
