@@ -135,7 +135,8 @@ stop from wherever you are, but walking on and fighting stay with you.
   to fight solo.
 - If a guard that stopped you before stands in the way to the next stop, the first press warns
   you. Guards that let only some races or guilds through are learned per character.
-- `zrun end castle` (or any place) chooses where the round ends.
+- `zrun end castle` (or any place) chooses where the round ends. Once the round has finished,
+  **numpad /** starts the run again at stop 1.
 - `zrun chain ogres,orcs,cave` loads the first run. At each last stop, **numpad /** walks to
   stop 1 of the next run, then wraps back to the first run after the last. The chain takes
   precedence over each run's end destination. `zrun chain` shows the rotation and
