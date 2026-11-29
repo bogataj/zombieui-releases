@@ -220,10 +220,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - `zwarn on` highlights the start of an enemy spell or skill in the combat log and shows
   **FOE SPELL** or **FOE SKILL** in the vitals bar. Fleeting Auguries can reveal the name.
 - ZombieUI learns each monster's attacks, debuffs and major heals from its magic words and
-  combat messages. Past casts can suggest a spell's name and time a second warning before
-  it lands. A monster whose only known spells are heals gets a dim warning.
-- With Loc Ecsuram up, the warning can suggest when to press absence or reaction.
-  Both the warning and `zdef` pick reaction for an incoming area spell.
+  combat messages. The warning shows the likely ability, whether it may affect an area,
+  the estimated time to land and observed damage when known. A monster whose only known
+  spells are heals gets a dim warning.
 - `znpc <monster>` shows learned spells, skills and special hits, including their damage when
   it can be measured from your HP readings. Prompt, short score and monitor readings all
   count. Hits that took at least a quarter of your max HP are marked "hits hard" in room
