@@ -296,6 +296,9 @@ with ZombieUI is added to yours, never replacing it.
 
 ## Help
 
-Type `zui` for every command by topic, and `zui help <topic or command>` for more
-(`zui help goto`). `zmap help`, `zrun help` and `zsell help` cover their own commands.
+Type `zui` to browse the help topics, or `zui help goto` to find the topic for a command.
+Commands such as `goto help`, `zrun help` and `zsell help` show more examples. Clickable
+command examples go into your input line for you to edit and send. In command
+syntax, replace angle-bracketed names like `<place>` with your own values and omit
+square-bracketed options you do not need.
 ZombieMUD has its own `map` command, so the mapper's commands are `zmap`.
