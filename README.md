@@ -217,11 +217,16 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   others. The PARTY card tags each one and counts down its time, and `zbuffs` shows them all.
 - **Spell shortcuts:** `iw` casts iron will, `psc goblin` psychic crush at the goblin, and about
   340 more. `zshort` lists those your reinc has.
-- **Loot:** `zloot on` puts loot away and deals with corpses after your kills
+- **Loot:** `zloot on` puts loot away and deals with corpses when your current combat target dies,
+  even when a teammate finishes it
   (`zloot into bag`, `zloot corpse tin`, or `zloot corpse tineat` to eat the can too).
-  Automatic commands require a recognized hit from your finishing attack or a personal XP award for an expected death.
-  When your kill dissolves into ectoplasm, `zloot into bag` picks up items from the ground into your bag.
-  Your party's arrows go back to them when that kill is confirmed.
+  One-hit kills can qualify through a recognized finishing attack or a personal XP award.
+  Settings without a role are shared defaults. Use `zloot solo corpse tineat` for a party of one
+  and `zloot tank corpse none` to skip the built-in corpse action when you lead others. Use `zloot member on` to
+  enable your settings when someone else leads. `zloot help` shows how to set destinations and
+  commands for each role.
+  When a target dissolves into ectoplasm, `zloot into bag` picks up items from the ground into your bag.
+  Your party's arrows go back to them before the loot is stowed.
 - `zwarn on` highlights the start of an enemy spell or skill in the combat log and shows
   **FOE SPELL** or **FOE SKILL** in the vitals bar for your current target. Fleeting Auguries
   can reveal the name. Use `zwarn off` to turn warnings off or `zwarn help` to see your
