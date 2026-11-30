@@ -72,8 +72,10 @@ button shows the city's own plan with you on it.
 - **Rooms that change:** some areas, like ZombieCity's graveyard, describe a room differently
   on every visit. They are mapped by position. `zmap vary on` marks another such area.
 - **Hidden exits:** a way out a room doesn't list is mapped when you type it with a movement
-  word (`enter cave`, `climb tree`, `squeeze through`). For anything else, such as `pull lever`
-  or `press opal`, use `zmap via <command>`. It sends the command and links where it leads.
+  word (`enter cave`, `climb tree`, `squeeze through`). For commands such as `press opal`,
+  use `zmap via <command>`. It sends the command and links where it leads.
+- **Goblin Casino:** the slot bandit's jackpot chute is tracked automatically. With mapping on,
+  the landing starts its own map area. Go `up` from the landing to return to the One-eyed Cyclop.
 
 More: `zui help map`.
 
