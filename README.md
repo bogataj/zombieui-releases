@@ -184,6 +184,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Loadouts** decide what the number pad casts: **\*** attacks, **shift+\*** opens a fight,
   **.** rebuffs, **ctrl+.** heals. Build one with `zload build`. Each reinc can have several.
   Rebuff sends the next missing buff immediately unless that spell or skill is already underway.
+  Golden mantle, Radiant aegis, Golden dawn and Spellblade's ardor cover conflicting loadout
+  buffs while active. Those buffs become eligible again when the stance ends.
   The builder suggests repeatable attacks, direct heals and compatible buffs for yourself.
   It also lists situational abilities for manual selection.
 - **Worth the cast:** `zload vuln golden spear 1M party 300k` casts a vulnerability first on
