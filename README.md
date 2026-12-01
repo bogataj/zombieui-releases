@@ -263,6 +263,8 @@ More: `zui help selling` and `zui help chests`.
 - **BUFFS** groups your buffs and timers by type, a row each with its state on the right.
   Missing buffs from your loadout are listed first in red as down, and a line says when you
   have no greater or stun protection at all.
+  Rune of attunement shows its active stack count. A notice in the main window shows how
+  long each stack lasted and how many remain when it drops.
   **STATS** shows your score, and
   **SESSION** this session's exp, kills, deaths, the reboot and the time of day.
 - The status bar puts **YOU STUNNED** in red and **TARGET STUNNED** in amber ahead of the fight
