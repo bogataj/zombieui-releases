@@ -231,7 +231,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   When a target dissolves into ectoplasm, `zloot into bag` picks up items from the ground into your bag.
   Your party's arrows go back to them before the loot is stowed.
 - `zwarn on` highlights the start of an enemy spell or skill in the combat log and shows
-  **FOE SPELL** or **FOE SKILL** in the vitals bar for your current target. Fleeting Auguries
+  **FOE SPELL** or **FOE SKILL** in the vitals bar for your current target. Warnings can begin
+  before your first hit if you open with an attack or an enemy announces it is attacking you again. Fleeting Auguries
   can reveal the name. Use `zwarn off` to turn warnings off or `zwarn help` to see your
   settings and examples for nearby monsters, muted abilities and custom phrases.
 - ZombieUI learns each monster's attacks, debuffs and major heals from its magic words and
@@ -253,7 +254,9 @@ More: `zui help fighting` and `zui help targets`.
 - `zsell` sells your loot at ZombieCity's shops and leaves you where it finishes; `zrun sell`
   does the same and walks you back to your run, stopping if anything blocks the way. `zsell preview` shows what
   would be sent first. You choose the sources (bag, disc, mule, servant), what to protect, and
-  whether to deposit at a bank or booth. `zsell help` explains each.
+  whether to deposit at a bank or booth. When inventory is included, its loot sells first to
+  make room for protected items from containers. If a transfer is too heavy, make room and
+  use `zsell retry`. `zsell help` explains each option.
 - `zchest open`, `zchest stash` and `zchest get` handle every chest in a castle room at once.
 - At a guild trainer, `list skills` and then `train all skills` (or `study all spells`) trains
   everything to the guild's maximum.
