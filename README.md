@@ -177,7 +177,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   can be lost by backing off. The map tints the rooms you have seen by their strongest monster.
   A room can refill 20 to 30 minutes after it loaded, so an empty room stays green only until
   it could have refilled. The card counts the floor's rooms that may have refilled by now.
-- `znecro off` gives the run keys back to `zrun`. More: `znecro help`.
+- Starting a sweep puts away the loaded run. Save or cancel an open recording first.
+  Loading or recording a run ends the sweep. `znecro off` stops the sweep. More: `znecro help`.
 
 ## Fighting
 
@@ -265,6 +266,7 @@ More: `zui help selling` and `zui help chests`.
 - **BUFFS** groups your buffs and timers by type, a row each with its state on the right.
   Missing buffs from your loadout are listed first in red as down, and a line says when you
   have no greater or stun protection at all.
+  Arts and Spellblade effects stop showing as active as soon as `gcstop` or `sbdispel` confirms they ended.
   Rune of attunement shows its active stack count. A notice in the main window shows how
   long each stack lasted and how many remain when it drops.
   **STATS** shows your score, and
