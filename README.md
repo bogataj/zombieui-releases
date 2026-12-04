@@ -223,6 +223,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   end on their own. With `zload dual on`, **\*** sends whichever of the two isn't going.
 - **Buffs on your party:** `zload buff iron will at tank` (or `at party`) keeps a buff up on
   others. The PARTY card tags each one and counts down its time, and `zbuffs` shows them all.
+  Tags from `zfx tags` and shortcuts from `zshort` work here, for example `zload buff gphys tank`
+  and `zload buff sop x2 tank`.
 - **Spell shortcuts:** `iw` casts iron will, `psc goblin` psychic crush at the goblin, and about
   340 more. `zshort` lists those your reinc has.
 - **Kill target:** `zt on` picks it from each room's monsters; `@t` in any command and the
