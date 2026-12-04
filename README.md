@@ -208,6 +208,11 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Chains:** the game's own `chain` command is followed. When it starts the next spell or skill
   by itself, the status bar names that one, and **\*** doesn't send an opener your chain
   already started. `zui setup` turns on `set nomore on` so your chain list can be read whole.
+- **Healing chains.** A targeted heal sets a game chain to repeat the same spell or skill at the
+  same recipient. This works with `hl`, heal shortcuts, and direct commands such as
+  `cast major heal at me` or `use attend wounds at ally`. Spells keep their `try` speed.
+  A new heal with that ability replaces its existing chain. Targetless heals and one-off cures
+  are skipped. Use `chain list` to see your chains or `chain remove <ability>` to remove one.
 - **Spells and skills that go on:** cryokinesis, molecular agitation, Watery breath and Black
   death show while they run (in a fight in the target's place), kiru and hurl axes until their
   last hit, and the chain after each is named. In a fight **\*** asks for a second press before
