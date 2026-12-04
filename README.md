@@ -231,7 +231,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   Tags from `zfx tags` and shortcuts from `zshort` work here, for example `zload buff gphys tank`
   and `zload buff sop x2 tank`.
 - **Spell shortcuts:** `iw` casts iron will, `psc goblin` psychic crush at the goblin, and about
-  340 more. `zshort` lists those your reinc has.
+  340 more. `zshort` lists those your reinc has. `bond robes` (or `bond kyte sword`) casts bond
+  of fates, and `bene shard in sword` embeds a shard with benediction of embedding.
 - **Kill target:** `zt on` picks it from each room's monsters; `@t` in any command and the
   shortcuts use it. Behind a tank it follows what a party member calls ("TARGET: { orc }",
   "brawl goes at orc", "--> orc"), also for monsters listed only by their looks; `zt party off`
@@ -251,6 +252,12 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   before your first hit if you open with an attack or an enemy announces it is attacking you again. Fleeting Auguries
   can reveal the name. Use `zwarn off` to turn warnings off or `zwarn help` to see your
   settings and examples for nearby monsters, muted abilities and custom phrases.
+- **Telling the party:** `zsay` sets where ZombieUI says what it notices, alone and in a party:
+  only to you, with `think`, or in the party. In a party your vulnerabilities (shattered wards
+  and curses too), a buff of yours dropping, combat trance or berserk about to end, burning,
+  being thrown or tossed out, big attack warnings, boss mechanics (stomps, breaths, adds, waves,
+  shelters), interrupts and KYA go to the party, and your fatigue and bless with `think`.
+  `zsay vulns party think` changes one. Nothing is said while you are away from the keyboard.
 - ZombieUI learns each monster's attacks, debuffs and major heals from its magic words and
   combat messages. The warning shows the likely ability, whether it may affect an area,
   the estimated time to land and observed damage when known. A monster whose only known
