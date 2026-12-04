@@ -193,7 +193,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   monsters worth 1M exp or more (300k in a party), and `zload open battlecry 2M` opens only on
   the big ones. **\*** takes one step a press: vulnerability, opener, then attacks. Smaller
   monsters skip the steps they aren't worth, and one never killed counts as big. The target
-  chip shows the next step. `zrun vuln never` or `zrun open 500k` changes it for one run.
+  card shows the target and next step together. The crosshair turns green for automatic targeting.
+  Hover a card for details. `zrun vuln never` or `zrun open 500k` changes it for one run.
   An abjurer vulnerability counts down on the status bar (amber near the end), and a line
   says when it runs out: **\*** casts it again from then.
 - **Monster exp:** in a party, even a party of one, ZombieUI reads `party kills` after each kill.
@@ -208,10 +209,11 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   by itself, the status bar names that one, and **\*** doesn't send an opener your chain
   already started. `zui setup` turns on `set nomore on` so your chain list can be read whole.
 - **Spells and skills that go on:** cryokinesis, molecular agitation, Watery breath and Black
-  death show in the status bar while they run, kiru and hurl axes until their last hit, and the
-  chain after each is named. In a fight **\*** asks for a second press before casting over a
-  running cryokinesis or molecular agitation, which any cast or skill would end, or while
-  Watery breath or Black death holds your spells (the game refuses them; a skill goes on).
+  death show while they run (in a fight in the target's place), kiru and hurl axes until their
+  last hit, and the chain after each is named. In a fight **\*** asks for a second press before
+  casting over a running cryokinesis or molecular agitation, which any cast or skill would end,
+  or while Watery breath or Black death holds your spells (the game refuses them; a skill goes on).
+  Watery breath credits your kill when its damage message is followed by the target's death.
 - **Necromancers:** your undead, dark servant and spirit show in the PARTY card with their
   health, whether they fight or are chained, and a red "surgery" when they need it. `@m` in any
   command is your minion (`cast cure undead at @m`), `zload buff unholy courage at minions`
@@ -250,7 +252,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   it can be measured from your HP readings. Prompt, short score and monitor readings all
   count. Hits that took at least a quarter of your max HP are marked "hits hard" in room
   listings and runs.
-- During a fight, the vitals bar highlights **TIRED** and worse fatigue. It also distinguishes
+- The vitals bar shows fatigue when you are less than fully rested, and keeps the clock at the right edge.
+  During a fight it highlights **TIRED** and worse fatigue. It also distinguishes
   **STUN ATTEMPT** from **YOU STUNNED**.
 - **Magic words** in casts are shown as the spell's name (`zwords off` keeps the game's).
 
