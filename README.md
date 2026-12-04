@@ -91,7 +91,7 @@ More: `zui help map`.
   On a city's plan, a click on a place's name (Bank, Tinker, Adv.Guild...) walks into it, and a
   click elsewhere walks to the nearest street. When two buildings are as near a name, you pick
   which one it is once.
-- Long walks run in brief mode and switch back to verbose when they are over (`goto brief off` walks verbose). `zstop` stops a walk.
+- Long walks run in brief mode and switch back to verbose when they are over (`goto brief off` walks verbose). Following a party leader puts the game in brief mode; your first step of your own after it switches verbose back on. `zstop` stops a walk.
 - `goto home` and `goto castle` lead to your castle. `goto <player>` leads to a player's
   castle, and `goto <guild>` to a guild once you have saved it with `goto add <guild>`.
 - `goto rides` lists the transport shops you have used. Routes take a ride when walking is far
@@ -220,6 +220,10 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   others. The PARTY card tags each one and counts down its time, and `zbuffs` shows them all.
 - **Spell shortcuts:** `iw` casts iron will, `psc goblin` psychic crush at the goblin, and about
   340 more. `zshort` lists those your reinc has.
+- **Kill target:** `zt on` picks it from each room's monsters; `@t` in any command and the
+  shortcuts use it. Behind a tank it follows what a party member calls ("TARGET: { orc }",
+  "brawl goes at orc", "--> orc"), also for monsters listed only by their looks; `zt party off`
+  stops that. A monster listed only by its looks learns its name when it dies in a fight.
 - **Loot:** `zloot on` puts loot away and deals with corpses when your current combat target dies,
   even when a teammate finishes it
   (`zloot into bag`, `zloot corpse tin`, or `zloot corpse tineat` to eat the can too).
