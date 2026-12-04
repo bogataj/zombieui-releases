@@ -194,6 +194,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   the big ones. **\*** takes one step a press: vulnerability, opener, then attacks. Smaller
   monsters skip the steps they aren't worth, and one never killed counts as big. The target
   chip shows the next step. `zrun vuln never` or `zrun open 500k` changes it for one run.
+  An abjurer vulnerability counts down on the status bar (amber near the end), and a line
+  says when it runs out: **\*** casts it again from then.
 - **Monster exp:** in a party, even a party of one, ZombieUI reads `party kills` after each kill.
   It lists what a monster is worth before your race's exp rate and unfamiliar-opponent
   bonuses. NPC lines, run stops, `zrun info` and the exp limits use that value. Before a
@@ -205,10 +207,11 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Chains:** the game's own `chain` command is followed. When it starts the next spell or skill
   by itself, the status bar names that one, and **\*** doesn't send an opener your chain
   already started. `zui setup` turns on `set nomore on` so your chain list can be read whole.
-- **Spells and skills that go on:** cryokinesis and molecular agitation show in the status bar
-  while they run, kiru and hurl axes until their last hit, and the chain after each is named.
-  In a fight **\*** asks for a second press before casting over a running cryokinesis or
-  molecular agitation, which any cast or skill would end.
+- **Spells and skills that go on:** cryokinesis, molecular agitation, Watery breath and Black
+  death show in the status bar while they run, kiru and hurl axes until their last hit, and the
+  chain after each is named. In a fight **\*** asks for a second press before casting over a
+  running cryokinesis or molecular agitation, which any cast or skill would end, or while
+  Watery breath or Black death holds your spells (the game refuses them; a skill goes on).
 - **Necromancers:** your undead, dark servant and spirit show in the PARTY card with their
   health, whether they fight or are chained, and a red "surgery" when they need it. `@m` in any
   command is your minion (`cast cure undead at @m`), `zload buff unholy courage at minions`
