@@ -230,13 +230,18 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   others. The PARTY card tags each one and counts down its time, and `zbuffs` shows them all.
   Tags from `zfx tags` and shortcuts from `zshort` work here, for example `zload buff gphys tank`
   and `zload buff sop x2 tank`.
+- **Aura detection:** its list of effects is shown again below it, grouped like the BUFFS card
+  (greater protection, stun protection, lesser protection, armour...) and by tag ("SOP x2"). Cast
+  at a party member or your minion, it also updates the buffs shown for them, and in a party it is
+  said with `think` (`zsay aura party here` keeps it to you).
 - **Spell shortcuts:** `iw` casts iron will, `psc goblin` psychic crush at the goblin, and about
   340 more. `zshort` lists those your reinc has. `bond robes` (or `bond kyte sword`) casts bond
   of fates, and `bene shard in sword` embeds a shard with benediction of embedding.
 - **Kill target:** `zt on` picks it from each room's monsters; `@t` in any command and the
   shortcuts use it. Behind a tank it follows what a party member calls ("TARGET: { orc }",
   "brawl goes at orc", "--> orc"), also for monsters listed only by their looks; `zt party off`
-  stops that. A monster listed only by its looks learns its name when it dies in a fight.
+  stops that. A monster listed only by its looks learns its name when it dies in a fight, and a
+  KYA teaches the word you cast it at.
 - **Loot:** `zloot on` puts loot away and deals with corpses when your current combat target dies,
   even when a teammate finishes it
   (`zloot into bag`, `zloot corpse tin`, or `zloot corpse tineat` to eat the can too).
@@ -256,7 +261,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   only to you, with `think`, or in the party. In a party your vulnerabilities (shattered wards
   and curses too), a buff of yours dropping, combat trance or berserk about to end, burning,
   being thrown or tossed out, big attack warnings, boss mechanics (stomps, breaths, adds, waves,
-  shelters), interrupts and KYA go to the party, and your fatigue and bless with `think`.
+  shelters), interrupts and KYA go to the party, and your fatigue, bless and aura detections with
+  `think`.
   `zsay vulns party think` changes one. Nothing is said while you are away from the keyboard.
 - ZombieUI learns each monster's attacks, debuffs and major heals from its magic words and
   combat messages. The warning shows the likely ability, whether it may affect an area,
