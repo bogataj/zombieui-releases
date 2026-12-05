@@ -109,6 +109,8 @@ Planned steps check the exits at each height or depth.
 
 - A way only the air or the sea has (Xytherix's island, west at high above its cliff) is learned
   the first time you take it, and `goto` and runs use it while you can fly or breathe there.
+- Without water walking or flight, routes keep out of the water, the shallowest too: it is all
+  swimming, which tires you until you sink.
 - With water walking up (or a race that goes over water), routes cross water on foot. With
   flight (a race that flies, worn mechanical wings, or a spell with time left), routes over the
   outworld fly when that is shorter than walking, over water too.
