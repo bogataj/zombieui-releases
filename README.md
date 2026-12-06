@@ -203,7 +203,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   It lists what a monster is worth before your race's exp rate and unfamiliar-opponent
   bonuses. NPC lines, run stops, `zrun info` and the exp limits use that value. Before a
   monster has been in the list, they use what you usually gain for it, marked `~` or
-  "gained". Kills during an exp event are kept apart.
+  "gained". Kills during an exp event are kept apart. The game doesn't announce an event, so
+  ZombieUI notices it when two kills in a row are worth about twice their usual ("Exp event
+  on"), and the end when two are back to normal. Neither kill is kept as the monster's usual exp.
 - **Turbo spawns:** a turbo looks like any other of its kind but is worth two or more times
   the exp. ZombieUI tells you when a kill was one ("Turbo spawn: ... gave 165k exp, usually
   75k."), and a monster's exp is its usual one, never a turbo's. `znpc` counts the turbos seen.
