@@ -231,13 +231,20 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Ogre mages with parallel process:** a spell and a skill going on at once each get a chip and
   end on their own. With `zload dual on`, **\*** sends whichever of the two isn't going.
 - **Buffs on your party:** `zload buff iron will at tank` (or `at party`) keeps a buff up on
-  others. The PARTY card tags each one and counts down its time, and `zbuffs` shows them all.
+  others. The PARTY card counts down the estimated time. A grey `?` means the timer ran out and
+  the buff's status is unknown. `zbuffs` shows what is due for another cast.
+  The card also reads party announcements such as `{ SOP OFF 1/2 }` and `{ IW OFF (1800) }`.
+  These update stacks and drops, and reported uptimes help estimate later casts on that member.
+  With `zsay dropped`, ZombieUI includes the elapsed time for timed buffs it saw land and expire,
+  plus the stack count after a partial drop. Dispels and upkeep effects still report the drop alone.
   Tags from `zfx tags` and shortcuts from `zshort` work here, for example `zload buff gphys tank`
   and `zload buff sop x2 tank`.
 - **Aura detection:** its list of effects is shown again below it, grouped like the BUFFS card
   (greater protection, stun protection, lesser protection, armour...) and by tag ("SOP x2"). Cast
-  at a party member or your minion, it also updates the buffs shown for them, and in a party it is
-  said with `think` (`zsay aura party here` keeps it to you).
+  at a party member or your minion, it also updates the buffs shown for them. A stack whose
+  landing you saw keeps its timer and gets at least 90 seconds from the scan. A stack known only
+  from a scan or report gets an estimated 10 minutes from the latest reading. In a party the list
+  is said with `think` (`zsay aura party here` keeps it to you).
 - **Spell shortcuts:** `iw` casts iron will, `psc goblin` psychic crush at the goblin, and about
   340 more. `zshort` lists those your reinc has. `bond robes` (or `bond kyte sword`) casts bond
   of fates, and `bene shard in sword` embeds a shard with benediction of embedding.
