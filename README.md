@@ -206,6 +206,12 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   "gained". Kills during an exp event are kept apart. The game doesn't announce an event, so
   ZombieUI notices it when two kills in a row are worth about twice their usual ("Exp event
   on"), and the end when two are back to normal. Neither kill is kept as the monster's usual exp.
+- **Exp estimates:** a monster you have cast KYA at but never killed shows a guess at its exp,
+  marked "est" ("est 2.1M xp"). It is worked out from your own kills: how the exp of the
+  monsters you have both read and killed goes with their natural stats and attacks a round.
+  It needs ten such monsters. A monster stronger than all of them shows "more than" the
+  strongest it outdoes ("est >31.2M xp"). `znpc` gives the likely range. Runs and exp limits
+  never use an estimate.
 - **Turbo spawns:** a turbo looks like any other of its kind but is worth two or more times
   the exp. ZombieUI tells you when a kill was one ("Turbo spawn: ... gave 165k exp, usually
   75k."), and a monster's exp is its usual one, never a turbo's. `znpc` counts the turbos seen.
