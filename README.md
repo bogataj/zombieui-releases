@@ -292,9 +292,13 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - `znpc` takes a word of a monster's name or its target word, from anywhere (part of a word
   when no name has it whole). When several fit it lists them, numbered, with what is known of
   each (`znpc king 2` picks the second); click one for its record.
-- `znpc find` lists every monster you know by its least resisted type and its exp, the most exp
-  first: `znpc find least fire exp 1m-5m`, `znpc find exp 10m+`, `znpc find ghost least mag`.
-  Exp is what it gave you, else the estimate from its KYA.
+- `znpc exp 1m-5m` (or just `znpc 1m-5m`) lists every monster you know worth that much, the most
+  exp first; `10m+` and `<500k` leave one end open. `znpc least fire` lists those least resistant
+  to fire, and the two go together. `znpc find` adds a word of the name: `znpc find ghost least
+  mag exp 1m+`. Exp is what it gave you, else the estimate from its KYA.
+- `znpc all` lists every monster you know, grouped by the area it was seen in most, to look over
+  what is stored; click one for its record. Monsters named at random (Necropolis, the Ancient
+  Graveyard's roaming undead and nobles) and players' ghosts are not kept.
 - `znpc <monster>` shows the nearest rooms it was seen in (click one to walk there), with how
   many were there at once, how often it is there when you come by and your kills there. It
   also shows learned spells, skills and special hits, including their damage when it can be
