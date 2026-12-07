@@ -27,7 +27,9 @@ the keyboard (see `help botting` in the game).
 
 **Updating:** ZombieUI checks once a day for a new version and tells you when you log in.
 `zui update` installs it, and you stay logged in. Your settings, map and notes are always kept.
-If an update ever fails, it puts the previous version back.
+Before replacing the installed package, ZombieUI saves a recovery copy. If Mudlet refuses the
+new installation, ZombieUI tries to restore the previous version. If a feature fails during
+startup, ZombieUI names it in the console.
 All versions and what changed in each are on the
 [releases page](https://github.com/bogataj/zombieui-releases/releases).
 
