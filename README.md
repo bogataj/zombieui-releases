@@ -326,6 +326,12 @@ random show their spread instead. When a mastery is maxed, `zmastery maxed <abil
 counting it, and a later point for it starts counting again. Resetting a guild's masteries in
 the reset room starts its tracking again from 0, and only what comes after counts toward
 estimates. Watery Breath shows casts and damage ticks separately, with estimates in casts.
+`zmastery` lists the masteries of the guilds your score shows now (and your race's). Every
+sorcerer mastery is gained in one faction, whichever spell uses it, and a spell's own mastery
+in the spell's faction, so a sorcerer sees their faction's: Order's with a level in Order,
+Chaos's with a level in Chaos, Balance's with a level in Balance and none in Order or Chaos.
+A mastery that got a point this reboot is always listed. `zmastery all` lists every mastery
+tracked, earlier lives' too.
 `zmastery reset` clears this reboot's point summary and keeps your progress history.
 
 ## Cards and information
