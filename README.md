@@ -251,7 +251,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Kill target:** `zt on` picks it from each room's monsters; `@t` in any command and the
   shortcuts use it. Behind a tank it follows what a party member calls ("TARGET: { orc }",
   "brawl goes at orc", "--> orc"), also for monsters listed only by their looks; `zt party off`
-  stops that. A monster listed only by its looks learns its name when it dies in a fight, and a
+  stops that. Automatic targeting skips `servant` and numbered forms like `servant 2` while a
+  necromancer's Dark servant is in the room. This applies to party calls and run targets too.
+  A monster listed only by its looks learns its name when it dies in a fight, and a
   KYA teaches the word you cast it at. A KYA of a monster with a vulnerability on it (yours, or
   one you saw land: another abjurer's rune, a golden spear, shatter wards) keeps everything but its
   resistances, which it would read lowered.
