@@ -289,6 +289,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   combat messages. The warning shows the likely ability, whether it may affect an area,
   the estimated time to land and observed damage when known. A monster whose only known
   spells are heals gets a dim warning.
+- `znpc` takes any part of a monster's name, from anywhere. When several fit it lists them,
+  numbered, with what is known of each (`znpc construct 2` picks the second); click one for its
+  record.
 - `znpc <monster>` shows the nearest rooms it was seen in (click one to walk there), with how
   many were there at once, how often it is there when you come by and your kills there. It
   also shows learned spells, skills and special hits, including their damage when it can be
