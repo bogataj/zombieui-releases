@@ -309,6 +309,15 @@ More: `zui help fighting` and `zui help targets`.
 
 More: `zui help selling` and `zui help chests`.
 
+### Mastery progress
+
+`zmastery` shows points this reboot and live usage tracking. Use `zmastery progress daggers of ice`
+for the counts since the last point, recent intervals, and an estimated range once enough have
+been observed. The tracker learns from your own play and keeps your history through reboots.
+Watery Breath shows casts and damage ticks separately, with estimates in casts. Some masteries
+show observations or award history only. `zmastery reset` clears this reboot's point summary
+and keeps your progress history.
+
 ## Cards and information
 
 - **PARTY** follows joins, leaves and leaders as they happen, with each member's hp and sp.
