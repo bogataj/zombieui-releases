@@ -317,9 +317,10 @@ been observed. The tracker learns from your own play which spells and skills ear
 the ability you had just used when a point came is counted from then on, for every mastery it
 earns. An estimate appears only when your recent intervals agree; masteries whose points come at
 random show their spread instead. When a mastery is maxed, `zmastery maxed <ability>` stops
-counting it, and a later point for it starts counting again. Watery Breath shows casts and damage
-ticks separately, with estimates in casts. `zmastery reset` clears this reboot's point summary
-and keeps your progress history.
+counting it, and a later point for it starts counting again. Resetting a guild's masteries in
+the reset room starts its tracking again from 0, and only what comes after counts toward
+estimates. Watery Breath shows casts and damage ticks separately, with estimates in casts.
+`zmastery reset` clears this reboot's point summary and keeps your progress history.
 
 ## Cards and information
 
