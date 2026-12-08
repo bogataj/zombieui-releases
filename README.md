@@ -247,6 +247,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   plus the stack count after a partial drop. Dispels and upkeep effects still report the drop alone.
   Tags from `zfx tags` and shortcuts from `zshort` work here, for example `zload buff gphys tank`
   and `zload buff sop x2 tank`.
+- **Sorcerer transformation:** `zload buff transformation bird` keeps you in that form: when it
+  ends, or while you are in another form, **rb** casts `transformation at bird` again. A bird
+  form also counts as flight when routes plan through the air.
 - **Aura detection:** its list of effects is shown again below it, grouped like the BUFFS card
   (greater protection, stun protection, lesser protection, armour...) and by tag ("SOP x2"). Cast
   at a party member or your minion, it also updates the buffs shown for them. A stack whose
