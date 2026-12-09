@@ -106,8 +106,10 @@ More: `zui help walking`.
 ### Flying and under water
 
 The map follows you into the air and under the sea, over the room or square below (above) you,
-and shows how high or deep you are. A walk started from the map lands or surfaces first.
-Planned steps check the exits at each height or depth.
+and shows how high or deep you are. A walk started from the map lands or surfaces first, going
+down (up) a height at a time until you are on the ground (at the surface), however high a way
+through the air left you. Planned steps check the exits at each height or depth. Falling out of the
+air (your flight or form running out) stops a walk, and the map finds you by the room you land in.
 
 - A way only the air or the sea has (Xytherix's island, west at high above its cliff) is learned
   the first time you take it, and `goto` and runs use it while you can fly or breathe there.
@@ -370,8 +372,10 @@ tracked, earlier lives' too.
   **STATS** shows your score, and
   **SESSION** this session's exp, kills, deaths, the reboot and the time of day.
 - The status bar puts **YOU STUNNED** in red and **TARGET STUNNED** in amber ahead of the fight
-  details. Stun and recovery messages are highlighted in the main window. The bar also shows
-  poison and scars.
+  details. **YOU STUNNED** stays until you break out of the stun, die or reconnect, even when
+  nothing is said meanwhile; a stun your inner strength, stun resistance or iron will stops shows
+  only briefly as **STUN ATTEMPT**. Stun and recovery messages are highlighted in the main window.
+  The bar also shows poison and scars.
 - `zui layout` rearranges the cards, map and chat around the main window. A card is only as
   tall as what it shows, and the map or chat takes the rest (`zui layout fit off` to turn it off).
 
