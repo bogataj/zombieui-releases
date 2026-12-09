@@ -372,8 +372,8 @@ tracked, earlier lives' too.
   **STATS** shows your score, and
   **SESSION** this session's exp, kills, deaths, the reboot and the time of day.
 - The status bar puts **YOU STUNNED** in red and **TARGET STUNNED** in amber ahead of the fight
-  details. **YOU STUNNED** stays until you break out of the stun, die or reconnect, even when
-  nothing is said meanwhile; a stun your inner strength, stun resistance or iron will stops shows
+  details. **YOU STUNNED** stays until you break out of the stun, hit back (some foes fake a
+  stun), die or reconnect, even when nothing is said meanwhile; a stun your inner strength, stun resistance or iron will stops shows
   only briefly as **STUN ATTEMPT**. Stun and recovery messages are highlighted in the main window.
   The bar also shows poison and scars.
 - `zui layout` rearranges the cards, map and chat around the main window. A card is only as
