@@ -295,15 +295,24 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   the estimated time to land and observed damage when known. A monster whose only known
   spells are heals gets a dim warning.
 - `znpc` takes a word of a monster's name or its target word, from anywhere (part of a word
-  when no name has it whole). When several fit it lists them, numbered, with what is known of
+  when no name has it whole). When several fit it lists every match, numbered, with what is known of
   each (`znpc king 2` picks the second); click one for its record.
 - `znpc exp 1m-5m` (or just `znpc 1m-5m`) lists every monster you know worth that much, the most
   exp first; `10m+` and `<500k` leave one end open. `znpc least fire` lists those least resistant
   to fire, and the two go together. `znpc find` adds a word of the name: `znpc find ghost least
   mag exp 1m+`. Exp is what it gave you, else the estimate from its KYA.
 - `znpc all` lists every monster you know, grouped by the area it was seen in most, to look over
-  what is stored; click one for its record. Monsters named at random (Necropolis, the Ancient
-  Graveyard's roaming undead and nobles) and players' ghosts are not kept.
+  what is stored; click one for its record. `znpc areas` shows areas with NPC sightings and their
+  counts. Click an area or type `znpc area <name>` to see every NPC recorded there, including ones
+  seen elsewhere. `znpc area` uses your current area. Monsters named at random (Necropolis, the
+  Ancient Graveyard's roaming undead and nobles) and players' ghosts are not kept.
+- `znpc find guard area ZombieCity exp 1m-2m` combines a name, area and exp range. Put the NPC
+  name before the filters. An area can be a unique part of its name or `here`. Double quotes let
+  a name contain a filter word. Dates in area results are the last sightings in that area. Exp
+  comes from the NPC record.
+- `znpc find seen 7d sort seen` finds recent sightings, newest first. Other filters include
+  `is undead`, `align good|neutral|evil` and `has xp|kya|target|abilities`. `has xp` requires
+  recorded exp. Sort with `sort name`, `sort seen` or `sort xp` (the default).
 - `znpc <monster>` shows the nearest rooms it was seen in (click one to walk there), with how
   many were there at once, how often it is there when you come by and your kills there. It
   also shows learned spells, skills and special hits, including their damage when it can be
