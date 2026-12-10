@@ -332,9 +332,15 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   earlier reinc doesn't mislead you now. It is shown with its share of your max HP now; a figure
   measured only with other protections is marked ~ and says which. Hits that take at least a
   quarter of your max HP are marked "hits hard" in room listings and runs.
+  It also learns the shortest time seen between two of the same special by a monster ("again
+  ≥8.0s"), only from fights where it was the one monster hitting you and nothing went unread.
+  Once that rests on a few gaps, a special your target just landed counts down on the status
+  bar ("charging lance ≥ 6s") until it could come again.
 - The vitals bar shows fatigue when you are less than fully rested, and keeps the clock at the right edge.
   During a fight it highlights **TIRED** and worse fatigue. It also distinguishes
-  **STUN ATTEMPT** from **YOU STUNNED**.
+  **STUN ATTEMPT** from **YOU STUNNED**. A command the game refuses because you are stunned
+  proves the stun: ZombieUI then sends nothing of its own until it is over, and hides those
+  refusals.
 - **Magic words** in casts are shown as the spell's name (`zwords off` keeps the game's).
 
 More: `zui help fighting` and `zui help targets`.
@@ -381,7 +387,8 @@ tracked, earlier lives' too.
   Arts and Spellblade effects stop showing as active as soon as `gcstop` or `sbdispel` confirms they ended.
   Rune of attunement shows its active stack count. A notice in the main window shows how
   long each stack lasted and how many remain when it drops.
-  **STATS** shows your score, and
+  **STATS** shows your score (read again when a buff that moves a stat goes up or down; in a
+  fight, once it is over), and
   **SESSION** this session's exp, kills, deaths, the reboot and the time of day.
 - The status bar puts **YOU STUNNED** in red and **TARGET STUNNED** in amber ahead of the fight
   details. **YOU STUNNED** stays until you break out of the stun, hit back (some foes fake a
