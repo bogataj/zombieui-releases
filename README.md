@@ -197,7 +197,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   It also lists situational abilities for manual selection.
 - **Worth the cast:** `zload vuln golden spear 1M party 300k` casts a vulnerability first on
   monsters worth 1M exp or more (300k in a party), and `zload open battlecry 2M` opens only on
-  the big ones. **\*** takes one step a press: vulnerability, opener, then attacks. Smaller
+  the big ones. **\*** takes one step a press: vulnerability, opener, then attacks. A
+  vulnerability that is tumbled, resisted or fails is cast again on the next press (twice at
+  most), instead of going on without it. Smaller
   monsters skip the steps they aren't worth, and one never killed counts as big. The target
   card shows the target and next step together. The crosshair turns green for automatic targeting.
   Hover a card for details. `zrun vuln never` or `zrun open 500k` changes it for one run.
@@ -296,6 +298,12 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   combat messages. The warning shows the likely ability, whether it may affect an area,
   the estimated time to land and observed damage when known. A monster whose only known
   spells are heals gets a dim warning.
+- After each monster in a room listing ZombieUI writes what it knows: target word, exp, hits a
+  round, how hard it hits you, least resisted type, immunities and alignment. When your window
+  is narrow it switches to shorter forms (`11h`, `hard 30%`) and then leaves out the last pieces,
+  so the line never wraps. Click it for the monster's full record. `znpc show xp hard hits`
+  chooses the pieces and their order (`znpc show all` for every piece, `none` for nothing), and
+  `znpc show short` or `long` keeps one form (`auto` is the default).
 - `znpc` takes a word of a monster's name or its target word, from anywhere (part of a word
   when no name has it whole). When several fit it lists every match, numbered, with what is known of
   each (`znpc king 2` picks the second); click one for its record.
