@@ -318,8 +318,12 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - `znpc <monster>` shows the nearest rooms it was seen in (click one to walk there), with how
   many were there at once, how often it is there when you come by and your kills there. It
   also shows learned spells, skills and special hits, including their damage when it can be
-  measured from your HP readings. Prompt, short score and monitor readings all count. Hits that took at least a quarter of your max HP are marked "hits hard" in room
-  listings and runs.
+  measured from your HP readings. Prompt, short score and monitor readings all count. Damage is
+  kept in HP separately for each race you play and each set of damage protections you have up
+  (ward of steel, force shield, shield of protection...), so a figure learned unprotected or in an
+  earlier reinc doesn't mislead you now. It is shown with its share of your max HP now; a figure
+  measured only with other protections is marked ~ and says which. Hits that take at least a
+  quarter of your max HP are marked "hits hard" in room listings and runs.
 - The vitals bar shows fatigue when you are less than fully rested, and keeps the clock at the right edge.
   During a fight it highlights **TIRED** and worse fatigue. It also distinguishes
   **STUN ATTEMPT** from **YOU STUNNED**.
