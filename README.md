@@ -86,6 +86,8 @@ More: `zui help map`.
 
 - `goto <place>` walks there from anywhere: by the map, across the outworld, through gates,
   doors and rides. `goto` lists your places, `goto add <name>` saves where you stand.
+  Walks take another way around a guard that has stopped your character before, when there
+  is one.
 - **Inside an area**, double-click rooms in Mudlet's map to walk there. When the way out is
   known, click **exit** in the map header to leave the area.
 - **Click the outworld map** (or a booth, Castle Area or field grid) in the panel: a left click
