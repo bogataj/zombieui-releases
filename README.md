@@ -75,7 +75,8 @@ button shows the city's own plan with you on it.
   on every visit. They are mapped by position. `zmap vary on` marks another such area.
 - **Hidden exits:** a way out a room doesn't list is mapped when you type it with a movement
   word (`enter cave`, `climb tree`, `squeeze through`). For commands such as `press opal`,
-  use `zmap via <command>`. It sends the command and links where it leads.
+  use `zmap via <command>`. It sends the command and links where it leads. If the game shows
+  no room, type `look` to place the destination.
 - **Goblin Casino:** the slot bandit's jackpot chute is tracked automatically. With mapping on,
   the landing starts its own map area. Go `up` from the landing to return to the One-eyed Cyclop.
 
@@ -137,6 +138,8 @@ stop from wherever you are, but walking on and fighting stay with you.
 - `zrun info <run>` sums a run up before you take it: its areas, how many moves a round takes,
   guards on the way, every monster with exp, fight time, weakest resist and dangers, a difficulty
   once you have considered enough of them, and your own finished rounds (time, exp, deaths).
+  The summary appears first, followed by the route totals and guard warnings. Warnings include
+  guarded exits recorded in the run and guards you have seen stop a move.
 - `zrun danger captain stun` notes what a monster does (stun, aggro, hunts, summons, poison,
   blind, hits, party) at every stop it is a target. The tags go along when you share the run.
 - `zrun optional captain` marks a monster you may leave standing, such as one that is too hard
