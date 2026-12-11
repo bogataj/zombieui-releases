@@ -302,7 +302,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   the estimated time to land and observed damage when known. A monster whose only known
   spells are heals gets a dim warning.
 - After each monster in a room listing ZombieUI writes what it knows: target word, exp, hits a
-  round, how hard it hits you, least resisted type, immunities and alignment. When your window
+  round, how hard it hits you, least resisted type, immunities, alignment and the gold its corpse
+  gave you on average (counted when the coins go from the corpse into your cash, not a bag; kills
+  with a gold goblin charm on or a lucky bless are kept apart in the record). When your window
   is narrow it switches to shorter forms (`11h`, `hard 30%`) and then leaves out the last pieces,
   so the line never wraps. Click it for the monster's full record. `znpc show xp hard hits`
   chooses the pieces and their order (`znpc show all` for every piece, `none` for nothing), and
