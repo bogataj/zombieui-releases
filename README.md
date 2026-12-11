@@ -77,7 +77,7 @@ button shows the city's own plan with you on it.
   word (`enter cave`, `climb tree`, `squeeze through`). For commands such as `press opal`,
   use `zmap via <command>`. It sends the command and links where it leads. If the game shows
   no room, type `look` to place the destination.
-- **Goblin Casino:** the slot bandit's jackpot chute is tracked automatically. With mapping on,
+- **Goblin Casino:** the map knows the slot bandit's jackpot chute. With mapping on,
   the landing starts its own map area. Go `up` from the landing to return to the One-eyed Cyclop.
 
 More: `zui help map`.
@@ -206,7 +206,7 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   vulnerability that is tumbled, resisted or fails is cast again on the next press (twice at
   most), instead of going on without it. Smaller
   monsters skip the steps they aren't worth, and one never killed counts as big. The target
-  card shows the target and next step together. The crosshair turns green for automatic targeting.
+  card shows the target and next step together. The crosshair turns green while `zt on` picks the target.
   Hover a card for details. `zrun vuln never` or `zrun open 500k` changes it for one run.
   An abjurer vulnerability counts down on the status bar (amber near the end), and a line
   says when it runs out: **\*** casts it again from then.
@@ -226,8 +226,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Turbo spawns:** a turbo looks like any other of its kind but is worth two or more times
   the exp. ZombieUI tells you when a kill was one ("Turbo spawn: ... gave 165k exp, usually
   75k."), and a monster's exp is its usual one, never a turbo's. `znpc` counts the turbos seen.
-- **Chains:** the game's own `chain` command is followed. When it starts the next spell or skill
-  by itself, the status bar names that one, and **\*** doesn't send an opener your chain
+- **Chains:** the game's own `chain` command is followed. When the game starts the next spell or
+  skill of your chain, the status bar names that one, and **\*** doesn't send an opener your chain
   already started. `zui setup` turns on `set nomore on` so your chain list can be read whole.
 - **Healing chains.** A targeted heal sets a game chain to repeat the same spell or skill at the
   same recipient. This works with `hl`, heal shortcuts, and direct commands such as
@@ -245,8 +245,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   command is your minion (`cast cure undead at @m`), `zload buff unholy courage at minions`
   keeps a buff on them, and **ctrl+\*** (`zcorpse`) uses a corpse best: bone armour, surgery,
   the spirit, else your corpse action. `zload minions on` sends them in with your opening.
-- **Ogre mages with parallel process:** a spell and a skill going on at once each get a chip and
-  end on their own. With `zload dual on`, **\*** sends whichever of the two isn't going.
+- **Ogre mages with parallel process:** a spell and a skill going on at once each get a chip, and
+  each chip goes when its own ability ends. With `zload dual on`, **\*** sends whichever of the two isn't going.
 - **Buffs on your party:** `zload buff iron will at tank` (or `at party`) keeps a buff up on
   others. The PARTY card counts down the estimated time. A grey `?` means the timer ran out and
   the buff's status is unknown. `zbuffs` shows what is due for another cast.
@@ -271,7 +271,7 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Kill target:** `zt on` picks it from each room's monsters; `@t` in any command and the
   shortcuts use it. Behind a tank it follows what a party member calls ("TARGET: { orc }",
   "brawl goes at orc", "--> orc"), also for monsters listed only by their looks; `zt party off`
-  stops that. Automatic targeting skips `servant` and numbered forms like `servant 2` while a
+  stops that. `zt on` skips `servant` and numbered forms like `servant 2` while a
   necromancer's Dark servant is in the room. This applies to party calls and run targets too.
   A monster listed only by its looks learns its name when it dies in a fight, and a
   KYA teaches the word you cast it at. A KYA of a monster with a vulnerability on it (yours, or
@@ -304,13 +304,15 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   the estimated time to land and observed damage when known. A monster whose only known
   spells are heals gets a dim warning.
 - After each monster in a room listing ZombieUI writes what it knows: target word, exp, hits a
-  round, how hard it hits you, least resisted type, immunities, alignment and the gold its corpse
+  round, how hard it hits you, least resisted type, immunities (a type other than physical that
+  your KYA shows it resists most counts as one when it is worth 500k exp or more, until a KYA
+  shows how much it resists that type), alignment and the gold its corpse
   gave you on average (counted when the coins go from the corpse into your cash, not a bag; kills
   with a gold goblin charm on or a lucky bless are kept apart in the record). When your window
   is narrow it switches to shorter forms (`11h`, `hard 30%`) and then leaves out the last pieces,
   so the line never wraps. Click it for the monster's full record. `znpc show xp hard hits`
   chooses the pieces and their order (`znpc show all` for every piece, `none` for nothing), and
-  `znpc show short` or `long` keeps one form (`auto` is the default).
+  `znpc show short` or `long` keeps one form (`znpc show auto`, the default, uses the long one when it fits).
 - `znpc` takes a word of a monster's name or its target word, from anywhere (part of a word
   when no name has it whole). When several fit it lists every match, numbered, with what is known of
   each (`znpc king 2` picks the second); click one for its record.
