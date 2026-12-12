@@ -248,7 +248,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   last hit, and the chain after each is named. In a fight **\*** asks for a second press before
   casting over a running cryokinesis or molecular agitation, which any cast or skill would end,
   or while Watery breath or Black death holds your spells (the game refuses them; a skill goes on).
-  Watery breath credits your kill when its damage message is followed by the target's death.
+  Watery breath credits your kill when the target dies immediately after your opening cast or a
+  later "You smirk" message.
 - **Necromancers:** your undead, dark servant and spirit show in the PARTY card with their
   health, whether they fight or are chained, and a red "surgery" when they need it. `@m` in any
   command is your minion (`cast cure undead at @m`), `zload buff unholy courage at minions`
@@ -312,10 +313,11 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   combat messages. The warning shows the likely ability, whether it may affect an area,
   the estimated time to land and observed damage when known. A monster whose only known
   spells are heals gets a dim warning.
+- Pets that arrive with their owner's name stay out of the NPC list. A one-word arrival that
+  could be a player stays out of targeting until identified. After this update, ZombieUI learns
+  player names afresh from room listings.
 - After each monster in a room listing ZombieUI writes what it knows: target word, exp, hits a
-  round, how hard it hits you, least resisted type, immunities (a type other than physical that
-  your KYA shows it resists most counts as one when it is worth 500k exp or more, until a KYA
-  shows how much it resists that type), alignment and the gold its corpse
+  round, how hard it hits you, least resisted type, immunities, alignment and the gold its corpse
   gave you on average (counted when the coins go from the corpse into your cash, not a bag; kills
   with a gold goblin charm on or a lucky bless are kept apart in the record). When your window
   is narrow it switches to shorter forms (`11h`, `hard 30%`) and then leaves out the last pieces,
@@ -325,6 +327,27 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - `znpc` takes a word of a monster's name or its target word, from anywhere (part of a word
   when no name has it whole). When several fit it lists every match, numbered, with what is known of
   each (`znpc king 2` picks the second); click one for its record.
+- **Most resisted** is a ranking. `znpc find most asph` finds monsters that resist asphyxiation
+  most. `znpc find immune asph` requires an explicit "immune" or "invulnerable" reading or your
+  own confirmation. Those are KYA's words. If another reading shows susceptibility, the card
+  shows both readings and marks the type **varies**. The room listing drops that immunity.
+  A `?` marks a guessed target or a least resisted type with one reading or a tie. A tie shows
+  both types and counts toward neither in run totals.
+- Click **[edit]** on a record or type `znpc lexis edit`. A link fills the input line for that
+  exact monster. Press Enter to apply it. Corrections marked **Yours** or `*` stay in this
+  profile across reloads. New readings still accumulate. NPC shares leave your corrections
+  and notes out. The record labels observations, party reports, imports and guesses.
+  **Legacy** means the older record didn't say where the value came from.
+- `znpc lexis immune asph off` hides that immunity. Use `on` to confirm it or `auto` to use
+  the readings again. `znpc lexis least phys`, `znpc lexis most asph`, `znpc lexis target lord`
+  and `znpc lexis align good` work the same way with a value or `auto`. The flags `aggro`,
+  `hunts` and `undead` take `on`, `off` or `auto`. Use `note -` to remove a note.
+- **Clear** forgets learned data and keeps corrections. `znpc lexis clear resists asph immune`
+  removes just that band. Leave off `immune` for all asphyxiation bands or use
+  `znpc lexis clear resists` for all bands. Rankings are separate. `clear most asph` removes
+  that type's tally, `clear least` forgets the least rankings and `clear kya` clears the
+  readings together. The editor lists other fields you can clear, including `xp`, `fight`,
+  `gold` (corpse), `money` (carried), `consider`, `abilities` and `damage`.
 - `znpc exp 1m-5m` (or just `znpc 1m-5m`) lists every monster you know worth that much, the most
   exp first; `10m+` and `<500k` leave one end open. `znpc least fire` lists those least resistant
   to fire, and the two go together. `znpc find` adds a word of the name: `znpc find ghost least
