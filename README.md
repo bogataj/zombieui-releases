@@ -200,6 +200,15 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   buffs while active. Those buffs become eligible again when the stance ends.
   The builder suggests repeatable attacks, direct heals and compatible buffs for yourself.
   It also lists situational abilities for manual selection.
+- **Golden Company** players can use `zload invoke all` to send `gcinvoke all` with the first
+  attack in each room from **\*** (`kk`) or **shift+\*** (`ki`). To choose specific arts, type
+  `zload invoke starburst, rain of stars`. This sends `gcinvoke starburst` followed by
+  `gcinvoke rain of stars`. You can enter any names separated by commas. The game checks
+  them. Kills and target changes in the same room leave the arts in effect. Invocation
+  starts off for each loadout. Use `zload invoke off` to turn it off again.
+  For example, with `zload open meteoric charge` and `zload invoke all`, **shift+\*** sends
+  Meteoric charge and `gcinvoke all` together. With `zload openfirst on`, **\*** does the
+  same when the charge is the first step. If a vulnerability comes first, the arts go with it.
 - **Worth the cast:** `zload vuln golden spear 1M party 300k` casts a vulnerability first on
   monsters worth 1M exp or more (300k in a party), and `zload open battlecry 2M` opens only on
   the big ones. **\*** takes one step a press: vulnerability, opener, then attacks. A
