@@ -68,10 +68,13 @@ button shows the city's own plan with you on it.
   you haven't mapped yet, and `zmap entrance next` walks to the nearest.
 - **Room spacing** leaves more space for crowded junctions and dead ends, including in Fiends.
   A longer line can still be a single step.
-- **Repairing a layout** starts with `zmap repair` in a mapped room. It previews which rooms
-  could move to straighten exits or separate overlapping rooms. `zmap repair apply` saves a map
-  backup and applies that preview. Room numbers, notes and exits stay the same. Repeat to check
-  for another improvement. City plans, fixed layouts and areas mapped by position are skipped.
+- **Repairing a map** starts with `zmap repair` in a mapped room. Check the preview before
+  using `zmap repair apply`. It saves a backup and applies the changes shown. A layout fix
+  moves rooms. A repeated path can be merged when the turns, descriptions and exits agree.
+  Each merge removes the first room number shown and carries its visits and sightings to the
+  second. Saved places and runs that use the first number block the merge. A suspected false
+  loop can be reopened on a known grid. Walk the two exits again to map where they lead.
+  City plans, fixed layouts and areas mapped by position are skipped.
 - **Cities** (ZombieCity, Ravenkall, Acir's Spire, and any other once you type `map` there) are
   laid out on the game's own city map, which the map panel shows while you are on a street.
 - **Terrain grids:** areas that show a terrain window around you (ZombieCity's booths as `booth X Y`, the Castle Area,
