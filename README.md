@@ -66,6 +66,12 @@ button shows the city's own plan with you on it.
   `zmap next blocked` shows what stopped you, and `zmap next retry` tries those again.
 - **New areas** are named after their outworld entrance. `zmap entrance` lists the entrances
   you haven't mapped yet, and `zmap entrance next` walks to the nearest.
+- **Room spacing** leaves more space for crowded junctions and dead ends, including in Fiends.
+  A longer line can still be a single step.
+- **Repairing a layout** starts with `zmap repair` in a mapped room. It previews which rooms
+  could move to straighten exits or separate overlapping rooms. `zmap repair apply` saves a map
+  backup and applies that preview. Room numbers, notes and exits stay the same. Repeat to check
+  for another improvement. City plans, fixed layouts and areas mapped by position are skipped.
 - **Cities** (ZombieCity, Ravenkall, Acir's Spire, and any other once you type `map` there) are
   laid out on the game's own city map, which the map panel shows while you are on a street.
 - **Terrain grids:** areas that show a terrain window around you (ZombieCity's booths as `booth X Y`, the Castle Area,
