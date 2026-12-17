@@ -489,48 +489,6 @@ tracked, earlier lives' too.
   The bar also shows poison and scars.
 - `zui layout` rearranges the cards, map and chat around the main window. A card is only as
   tall as what it shows, and the map or chat takes the rest (`zui layout fit off` to turn it off).
-- On Mudlet builds with script-placeable input lines, `zui layout input dock` puts your usual
-  input line directly below the game text, between the sidebars and above any bottom cards.
-  Long commands wrap upward. For ZombieUI colours, use `zui layout input theme`. Switch back
-  to your usual colours with `zui layout input dock`. Use `zui layout input footer` or toggle
-  Mudlet's **Compact input line** to return to the full-width bottom row.
-
-### A prompt beside your command
-
-Both docked layouts show `>` beside the text you type once ZombieUI has read the game
-prompt. Only your command goes into history. The prompt stays visible while you type.
-
-- `zui layout prompt vitals` shows coloured HP and SP, like `[HP 842/950 SP 321/480] >`.
-- `zui layout prompt [{name}] {hp}/{maxhp} >` mixes your own text with live readings.
-- `zui layout prompt {#89b9ff}{sp}{reset} SP >` colours just the number.
-- `zui layout prompt` shows your saved format and lists the available fields.
-- `zui layout prompt reset` restores `>`. Use `zui layout prompt off` to put it back in
-  the main window while keeping the input docked.
-
-If the prompt gets too wide, it shrinks to `>`. Hover over it for the full reading.
-
-#### Write a prompt in Lua
-
-Open `zui user` and add a function to `user.lua`. This example turns HP red below one
-third of your maximum and adds a percentage.
-
-```lua
-zui.user.prompt(function(p)
-  local percent = math.floor(100 * p.hp / math.max(1, p.maxhp))
-  local colour = p.hp < p.maxhp / 3 and "{#ff8888}" or "{#88dd99}"
-  return colour .. percent .. "% HP{reset}  {sp}/{maxsp} SP >"
-end)
-```
-
-Save the file, run `zui reload`, then choose `zui layout prompt script`. The choice
-persists across restarts. `zui layout prompt reset` switches back to `>`.
-
-The function receives a copy of the readings listed by `zui layout prompt`, using the
-same lowercase names (`p.hp`, `p.maxhp`, `p.name`, etc.). Return one line of text.
-Fields and colours work in it too. The function can run several times during a redraw,
-so keep it quick and use it only for display. If your script tracks other values, call
-`zui.user.refreshPrompt()` when they change. If the function fails, the line shows `>`
-and retries on the next refresh.
 
 More: `zui help you`.
 
