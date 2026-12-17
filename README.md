@@ -143,6 +143,25 @@ stop from wherever you are, but walking on and fighting stay with you.
   RUN card counts kills and says when the stop is clear.
 - `zrun record <name>`, then walk the round: press **numpad /** at each stop, or just kill
   something there. `zrun save` keeps it.
+- To build a run from sightings, try `znpc find area here is undead align evil has target`.
+  Click **[preview run]** or type `zrun fromnpc` to check the stops. `zrun fromnpc ghosts`
+  saves the result as a new run. Check it with `zrun info ghosts` and load it with
+  `zrun load ghosts`. You can also give the filters directly with
+  `zrun fromnpc ghosts area here is undead align evil has target`.
+- Each matching mapped room or grid square becomes one stop, in search order. Targets count
+  however many are there when you arrive. Another NPC with the same target word and a
+  different room listing stays outside the search. Without a recorded target word the run uses the last
+  word of the name. Saving leaves your current run in place and never overwrites a file.
+  After loading, try `zrun optimize` to check for a shorter route.
+- To make both versions from the same search, use `zrun fromnpc all ghosts` for every match
+  and `zrun fromnpc unfam shades` for **one kill per distinct NPC in each area**.
+  `zrun fromnpc unfam` previews the shorter list. You can also give the filters directly,
+  as in `zrun fromnpc unfam shades is undead align evil`.
+- Unfam uses the full room-list name and area as an estimate of which opponents count as
+  unfamiliar. Known alternate forms count together. A name seen in two areas gets one kill in
+  each. Within an area, the room with the most visits showing that NPC wins. More kills there,
+  then the latest sighting, break ties. Once the planned kills are done, the run leaves any
+  remaining copies alone.
 - `zrun info` lists every stop with what you know of its monsters. `zrun go 3` or
   `zrun go orc` walks to a stop.
 - `zrun return` walks back to your current stop after a detour or resurrection and keeps your progress there.
@@ -232,9 +251,10 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   It lists what a monster is worth before your race's exp rate and unfamiliar-opponent
   bonuses. NPC lines, run stops, `zrun info` and the exp limits use that value. Before a
   monster has been in the list, they use what you usually gain for it, marked `~` or
-  "gained". Kills during an exp event are kept apart. The game doesn't announce an event, so
-  ZombieUI notices it when two kills in a row are worth about twice their usual ("Exp event
-  on"), and the end when two are back to normal. Neither kill is kept as the monster's usual exp.
+  "gained". Only monsters usually worth at least 100,000 XP count toward detecting an exp
+  event. Two qualifying kills in a row worth about twice their usual trigger "Exp event on".
+  Two back at normal values end it. Smaller kills still count in your records and leave the
+  streak unchanged. Event XP is kept separate from usual XP.
 - **Exp estimates:** a monster you have cast KYA at but never killed shows a guess at its exp,
   marked "est" ("est 2.1M xp"). It is worked out from your own kills: how the exp of the
   monsters you have both read and killed goes with their natural stats and attacks a round.
@@ -345,8 +365,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - Click **[edit]** on a record or type `znpc lexis edit`. A link fills the input line for that
   exact monster. Press Enter to apply it. Corrections marked **Yours** or `*` stay in this
   profile across reloads. New readings still accumulate. NPC shares leave your corrections
-  and notes out. The record labels observations, party reports, imports and guesses.
-  **Legacy** means the older record didn't say where the value came from.
+  and notes out. The edit card groups readings by origin, including observations, party
+  reports, imports and guesses. **Unknown** means the origin wasn't recorded.
 - `znpc lexis immune asph off` hides that immunity. Use `on` to confirm it or `auto` to use
   the readings again. `znpc lexis least phys`, `znpc lexis most asph`, `znpc lexis target lord`
   and `znpc lexis align good` work the same way with a value or `auto`. The flags `aggro`,
@@ -357,6 +377,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   that type's tally, `clear least` forgets the least rankings and `clear kya` clears the
   readings together. The editor lists other fields you can clear, including `xp`, `fight`,
   `gold` (corpse), `money` (carried), `consider`, `abilities` and `damage`.
+- **Start with `znpc filters`** for the filter list and examples. Try `znpc no undead exp 1m-2m`
+  for monsters worth 1M to 2M XP, excluding marked undead. `no` and `not` mean the same thing.
+  Checking help keeps your results available for `zrun fromnpc`.
 - `znpc exp 1m-5m` (or just `znpc 1m-5m`) lists every monster you know worth that much, the most
   exp first; `10m+` and `<500k` leave one end open. `znpc least fire` lists those least resistant
   to fire, and the two go together. `znpc find` adds a word of the name: `znpc find ghost least
@@ -370,9 +393,28 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   name before the filters. An area can be a unique part of its name or `here`. Double quotes let
   a name contain a filter word. Dates in area results are the last sightings in that area. Exp
   comes from the NPC record.
-- `znpc find seen 7d sort seen` finds recent sightings, newest first. Other filters include
-  `is undead`, `align good|neutral|evil` and `has xp|kya|target|abilities`. `has xp` requires
-  recorded exp. Sort with `sort name`, `sort seen` or `sort xp` (the default).
+- `znpc gold` lists average corpse gold, richest first. Try `znpc gold 1k+ no undead`,
+  `znpc gold 500-2k`, `znpc gold <500` or `znpc gold 750` for an exact amount.
+  Plain kills take priority. A star in Gold marks a money luck average used when there
+  are no plain kills. `znpc carried 2k+` uses the separate amount reported by KYA.
+  `has gold` and `has carried` require a reading. `sort gold` and `sort carried` put missing
+  amounts last. Use `znpc find "gold"` to search for the word in a name.
+- Search results line up in columns. Long names end in `…` to leave space for the readings.
+  Hover for the full name and summary or click for the record. Narrow windows give priority
+  to the fields you filtered or sorted by. In the XP
+  column, `~` marks gained XP and `est` marks an estimate.
+- `znpc find is undead align evil` includes every degree of evil, including Demonic.
+  `align good` includes Angelic. Use `align good,neutral` for either group, `align "very evil"`
+  for one exact reading or `align unknown` for missing readings. Your corrections take priority.
+  `not undead` excludes marked undead, so unmarked monsters still match. You can also use
+  `is` and `not` with `aggro` and `hunts`.
+- `znpc find area here seen 7d visits 3 kills 1 sort seen` checks each room separately.
+  The NPC must have been seen there in the last week and on at least three visits in total,
+  with at least one kill there. Combine `has room` for mapped locations with `has target`,
+  `has xp` for recorded exp, `has kya` or `has abilities`. Sort by `name`, `seen`, `gold`,
+  `carried` or `xp`. Gold and carried filters default to the richest first, other searches to
+  highest XP. `limit 10` keeps the first ten NPCs after sorting. Use `zrun fromnpc` to
+  preview a run from the latest `znpc find` or `znpc area` list.
 - `znpc <monster>` shows the nearest rooms it was seen in (click one to walk there), with how
   many were there at once, how often it is there when you come by and your kills there. It
   also shows learned spells, skills and special hits, including their damage when it can be
@@ -447,6 +489,48 @@ tracked, earlier lives' too.
   The bar also shows poison and scars.
 - `zui layout` rearranges the cards, map and chat around the main window. A card is only as
   tall as what it shows, and the map or chat takes the rest (`zui layout fit off` to turn it off).
+- On Mudlet builds with script-placeable input lines, `zui layout input dock` puts your usual
+  input line directly below the game text, between the sidebars and above any bottom cards.
+  Long commands wrap upward. For ZombieUI colours, use `zui layout input theme`. Switch back
+  to your usual colours with `zui layout input dock`. Use `zui layout input footer` or toggle
+  Mudlet's **Compact input line** to return to the full-width bottom row.
+
+### A prompt beside your command
+
+Both docked layouts show `>` beside the text you type once ZombieUI has read the game
+prompt. Only your command goes into history. The prompt stays visible while you type.
+
+- `zui layout prompt vitals` shows coloured HP and SP, like `[HP 842/950 SP 321/480] >`.
+- `zui layout prompt [{name}] {hp}/{maxhp} >` mixes your own text with live readings.
+- `zui layout prompt {#89b9ff}{sp}{reset} SP >` colours just the number.
+- `zui layout prompt` shows your saved format and lists the available fields.
+- `zui layout prompt reset` restores `>`. Use `zui layout prompt off` to put it back in
+  the main window while keeping the input docked.
+
+If the prompt gets too wide, it shrinks to `>`. Hover over it for the full reading.
+
+#### Write a prompt in Lua
+
+Open `zui user` and add a function to `user.lua`. This example turns HP red below one
+third of your maximum and adds a percentage.
+
+```lua
+zui.user.prompt(function(p)
+  local percent = math.floor(100 * p.hp / math.max(1, p.maxhp))
+  local colour = p.hp < p.maxhp / 3 and "{#ff8888}" or "{#88dd99}"
+  return colour .. percent .. "% HP{reset}  {sp}/{maxsp} SP >"
+end)
+```
+
+Save the file, run `zui reload`, then choose `zui layout prompt script`. The choice
+persists across restarts. `zui layout prompt reset` switches back to `>`.
+
+The function receives a copy of the readings listed by `zui layout prompt`, using the
+same lowercase names (`p.hp`, `p.maxhp`, `p.name`, etc.). Return one line of text.
+Fields and colours work in it too. The function can run several times during a redraw,
+so keep it quick and use it only for display. If your script tracks other values, call
+`zui.user.refreshPrompt()` when they change. If the function fails, the line shows `>`
+and retries on the next refresh.
 
 More: `zui help you`.
 
@@ -481,9 +565,12 @@ with ZombieUI is added to yours, never replacing it.
 
 ## Help
 
-Type `zui` to browse the help topics, or `zui help goto` to find the topic for a command.
-Commands such as `goto help`, `zrun help` and `zsell help` show more examples. Clickable
-command examples go into your input line for you to edit and send. In command
+Type `zui` and click a topic to choose a section. Try `zui help zrun fromnpc` for one command
+or `zui help find undead` to search across topics. `zui help runs` opens the entire Runs topic.
+
+Blue links in help open related sections. Click a yellow command example to put it in your
+input line for editing. Press Enter when you're ready to send it. Commands such as
+`goto help`, `zrun help` and `zsell help` show more examples. In command
 syntax, replace angle-bracketed names like `<place>` with your own values and omit
 square-bracketed options you do not need.
 ZombieMUD has its own `map` command, so the mapper's commands are `zmap`.
