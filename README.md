@@ -25,11 +25,17 @@ the keyboard (see `help botting` in the game).
    the game gives yours back). It also removes Mudlet's own generic mapper and base UI, since
    ZombieUI replaces them.
 
-**Updating:** ZombieUI checks once a day for a new version and tells you when you log in.
-`zui update` installs it, and you stay logged in. Your settings, map and notes are always kept.
+### Updating
+
+ZombieUI checks once a day for a new version and tells you when you log in.
+`zui update check` checks now. Use `zui update off` or `zui update on` to change the daily check.
+`zui update` installs the latest version and keeps your settings, map and notes.
+If you disconnect, die or reload before installation begins, type `zui update` again when ready.
+
 Before replacing the installed package, ZombieUI saves a recovery copy. If Mudlet refuses the
-new installation, ZombieUI tries to restore the previous version. If a feature fails during
-startup, ZombieUI names it in the console.
+new installation, ZombieUI tries to restore the previous version. If recovery fails, the
+console shows which file to drag onto Mudlet. If a feature fails during startup, ZombieUI
+names it in the console.
 All versions and what changed in each are on the
 [releases page](https://github.com/bogataj/zombieui-releases/releases).
 
@@ -37,15 +43,18 @@ All versions and what changed in each are on the
 
 | Type | To |
 |---|---|
-| `zui` | see every command by topic; click one for more |
+| `zhelp` | browse topics and click a section to read it |
+| `zhelp loadout` | see the loadout keys and editing examples |
 | `zmap on` | start mapping the rooms you walk into |
 | `goto cs` | walk to Central Square from anywhere |
 | `zmap next` | explore: walk to the nearest unexplored exit and try it |
 | `zload build` | set up what your number pad fights and buffs with |
 | `zrun` | list your runs, or `zrun record <name>` to make one |
 
-The number pad walks (**8** north, **2** south and so on, **5** looks, **-** up and **+** down).
-A key you have set yourself in Mudlet stays yours.
+The number pad works once you're in the game. **8** walks north, **2** south, **-** up and
+**+** down. **5** looks and **0** shows your score. Use `zui keys` to see the bindings,
+including keys your Mudlet profile handles and any that are unbound. If you change a key in
+Mudlet, save the profile and use `zui reload` to pick up the change.
 
 HP and SP gains scroll in green and losses in red. Bigger changes relative to your maximum HP or
 SP appear in larger text. Rapid changes of the same sign are added up, and each number fades after
@@ -61,11 +70,15 @@ for walking there or telling the mapper where you are. The **⋯** button above 
 Mudlet's 3D map (and its style and angle) and opens the layout editor. In a city, the **city**
 button shows the city's own plan with you on it.
 
+- **Map zoom** fits the visible floor in 2D and keeps your marker in view as you walk.
+  Large floors show the rooms around you. If you use the mouse wheel, that zoom lasts
+  until you leave the area. Click **◎** or type `zmap center` to fit the map sooner.
 - **Exploring:** `zmap next` walks to the nearest exit you haven't tried and tries it. It
   opens closed doors on the way. If a guard or lock stops you, the next press tries elsewhere.
   `zmap next blocked` shows what stopped you, and `zmap next retry` tries those again.
 - **New areas** are named after their outworld entrance. `zmap entrance` lists the entrances
   you haven't mapped yet, and `zmap entrance next` walks to the nearest.
+  Use `zmap entrance X,Y <name>` to name one and `zmap entrance clear X,Y` to remove its name.
 - **Room spacing** leaves more space for crowded junctions and dead ends, including in Fiends.
   A longer line can still be a single step.
 - **Repairing a map** starts with `zmap repair` in a mapped room. Check the preview before
@@ -89,7 +102,7 @@ button shows the city's own plan with you on it.
 - **Goblin Casino:** the map knows the slot bandit's jackpot chute. With mapping on,
   the landing starts its own map area. Go `up` from the landing to return to the One-eyed Cyclop.
 
-More: `zui help map`.
+More: `zhelp map`.
 
 ## Walking and places
 
@@ -97,23 +110,31 @@ More: `zui help map`.
   doors and rides. `goto` lists your places, `goto add <name>` saves where you stand.
   Walks take another way around a guard that has stopped your character before, when there
   is one.
+- `goto then bank (enter)(portal)` waits for the map to confirm you're at bank before
+  sending `enter` and `portal`. If every command shows a room and the walk ends at a different
+  known location, bank moves there and the commands are cleared. Use `goto then bank` to clear them yourself.
 - **Inside an area**, double-click rooms in Mudlet's map to walk there. When the way out is
   known, click **exit** in the map header to leave the area.
+- `zmap find <text>` lists rooms by name. `zgo <name>` walks to a single match.
+  If several rooms match, click one or use its number, for example `zgo #42`.
 - **Click the outworld map** (or a booth, Castle Area or field grid) in the panel: a left click
   walks to that square, a right click tells what is known of it, with a link to walk. A click
   on a city walks into it: ZombieCity to Central Square, other cities through their nearest gate.
-  On a city's plan, a click on a place's name (Bank, Tinker, Adv.Guild...) walks into it, and a
-  click elsewhere walks to the nearest street. When two buildings are as near a name, you pick
-  which one it is once.
-- Long walks run in brief mode and switch back to verbose when they are over (`goto brief off` walks verbose). Following a party leader puts the game in brief mode; your first step of your own after it switches verbose back on. `zstop` stops a walk.
+  On a city plan, click a name such as Bank, Tinker or Adv.Guild to walk into the building.
+  If several doors are equally close, pick the building once. The map remembers your choice.
+  If the map has no known door for that name, you stay where you are. Click a street to walk there.
+- Long walks switch to brief mode and restore verbose mode afterwards if you started in verbose.
+  `goto brief off` leaves your mode alone. Following a party leader puts the game in brief mode.
+  Your first step of your own after it switches verbose back on. `zstop` stops a walk.
 - `goto home` and `goto castle` lead to your castle. `goto <player>` leads to a player's
   castle, and `goto <guild>` to a guild once you have saved it with `goto add <guild>`.
 - `goto rides` lists the transport shops you have used. Routes take a ride when walking is far
   longer or impossible.
 - `sgoto <npc>` follows your spyglass's directions to an NPC.
-- `zwalk 3n2e` walks a path of your own while mapping.
+- `zwalk 3n2e` walks a path of your own while mapping. Use positive counts for directions,
+  up to 10,000 steps per written path.
 
-More: `zui help walking`.
+More: `zhelp walking`.
 
 ### Flying and under water
 
@@ -168,8 +189,13 @@ stop from wherever you are, but walking on and fighting stay with you.
 - `zrun info <run>` sums a run up before you take it: its areas, how many moves a round takes,
   guards on the way, every monster with exp, fight time, weakest resist and dangers, a difficulty
   once you have considered enough of them, and your own finished rounds (time, exp, deaths).
-  The summary appears first, followed by the route totals and guard warnings. Warnings include
-  guarded exits recorded in the run and guards you have seen stop a move.
+  The summary appears first. The route report separates moves from other commands, such as
+  entering a building or revealing a target. It flags gaps in the route and guarded exits
+  along the planned path.
+- `zrun list` shows your average time and XP per minute side by side when space allows.
+  Timing starts at stop 1. Rounds with skips still appear in your history. Only full rounds
+  count toward your fastest time and averages. If XP falls between stops or either endpoint
+  is missing, the round still counts for time. The XP rate uses only rounds with usable readings.
 - `zrun danger captain stun` notes what a monster does (stun, aggro, hunts, summons, poison,
   blind, hits, party) at every stop it is a target. The tags go along when you share the run.
 - `zrun optional captain` marks a monster you may leave standing, such as one that is too hard
@@ -185,6 +211,7 @@ stop from wherever you are, but walking on and fighting stay with you.
 - To grow a run, load it and type `zrun extend`. Then play on as when recording: **numpad /**
   makes the room you're in a stop, and what you kill is added to it. `zrun extend off` ends it.
 - Change a stop from anywhere by its number: `zrun 14 note rest here`, `zrun 14 kill orc 2`.
+  `zrun del stop 4` removes stop 4. `zrun del file orcs` deletes the entire saved run named `orcs`.
   `zrun add bank after 3` adds a stop at a place, room number or outworld square.
 - `zrun name`, `zrun notes`, `zrun copy <new>` (a variant to change) and `zrun rename <new>`.
   `zrun undo` takes back the last change (this session).
@@ -195,7 +222,7 @@ stop from wherever you are, but walking on and fighting stay with you.
   cleared not long ago, you're told when, and how long its monsters took to come back before.
 - After a few rounds, `zrun info` names the stops that give the least exp for their time.
 
-More: `zrun help`.
+More: `zhelp zrun`.
 
 ### Necropolis
 
@@ -204,12 +231,17 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - `znecro 4` sweeps floor 4 (1 is the top). While a sweep is on, the run keys drive it:
   **numpad /** walks on, one room at a time, until it finds an ordinary monster. Away from
   the floor, it walks you there first. A sweep passes through rooms with named monsters.
+  Changing floors ends the current round and stops its walk. `zstop` also cancels a walk
+  that is waiting for earlier moves to finish.
 - **shift+numpad /** backs off along the way you came, through the rooms you cleared
   (`znecro back 8` sets how far). **ctrl+numpad /** leaves the pyramid. Stand on a castle's
-  square and type `znecro escape here` to have it walk you into that castle.
+  square and type `znecro escape here` to have it walk you into that castle. The entry
+  command waits for the saved location. If a ride ends partway there, press **ctrl+numpad /**
+  again to continue from the landing.
 - Only the randomly made monsters count: the walk passes the area's own NPCs (the navigator,
   the guild masters, Vulcthay's court), and the random ones aren't stored in your NPC
-  knowledge, since none of them is ever met again.
+  knowledge, since none of them is ever met again. A target you set by hand stays selected
+  when the sweep stops at a monster.
 - Each monster in the room listing shows its rank and what it does. The RUN card lists who is
   after you: a monster that arrives in a puff of smoke comes back to you by magic for a while,
   however far you back off, and the card counts that time down. One that follows your trail
@@ -217,17 +249,22 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   A room can refill 20 to 30 minutes after it loaded, so an empty room stays green only until
   it could have refilled. The card counts the floor's rooms that may have refilled by now.
 - Starting a sweep puts away the loaded run. Save or cancel an open recording first.
-  Loading or recording a run ends the sweep. `znecro off` stops the sweep. More: `znecro help`.
+  Loading or recording a run ends the sweep. `znecro off` stops the sweep. See `zhelp znecro`
+  for more options.
 
 ## Fighting
 
 - **Loadouts** decide what the number pad casts: **\*** attacks, **shift+\*** opens a fight,
   **.** rebuffs, **ctrl+.** heals. Build one with `zload build`. Each reinc can have several.
+  `zload` shows just your active loadout, with one numbered row per buff. Use `zload unbuff 1` to remove the first buff.
+  Use `zload details` for XP limits, chains and buff timers, `zload sets` to switch loadouts,
+  and `zhelp zload` for keys and examples.
   Rebuff sends the next missing buff immediately unless that spell or skill is already underway.
   Golden mantle, Radiant aegis, Golden dawn and Spellblade's ardor cover conflicting loadout
   buffs while active. Those buffs become eligible again when the stance ends.
   The builder suggests repeatable attacks, direct heals and compatible buffs for yourself.
-  It also lists situational abilities for manual selection.
+  You can also pick attacks that need specific gear, terrain or targets. Changing your own
+  buffs in the builder leaves buffs assigned to other players in place.
 - **Golden Company** players can use `zload invoke all` to send `gcinvoke all` with the first
   attack in each room from **\*** (`kk`) or **shift+\*** (`ki`). To choose specific arts, type
   `zload invoke starburst, rain of stars`. This sends `gcinvoke starburst` followed by
@@ -239,7 +276,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   same when the charge is the first step. If a vulnerability comes first, the arts go with it.
 - **Worth the cast:** `zload vuln golden spear 1M party 300k` casts a vulnerability first on
   monsters worth 1M exp or more (300k in a party), and `zload open battlecry 2M` opens only on
-  the big ones. **\*** takes one step a press: vulnerability, opener, then attacks. A
+  the big ones. `zload vuln 1M party any` keeps the 1M limit for solo play and lets you
+  use the vulnerability on any monster in a party. **\*** takes one step per press.
+  Changing targets or rooms starts a new opening. Press again when the cast finishes. A
   vulnerability that is tumbled, resisted or fails is cast again on the next press (twice at
   most), instead of going on without it. Smaller
   monsters skip the steps they aren't worth, and one never killed counts as big. The target
@@ -279,11 +318,14 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   or while Watery breath or Black death holds your spells (the game refuses them; a skill goes on).
   Watery breath credits your kill when the target dies immediately after your opening cast or a
   later "You smirk" message.
-- **Necromancers:** your undead, dark servant and spirit show in the PARTY card with their
-  health, whether they fight or are chained, and a red "surgery" when they need it. `@m` in any
-  command is your minion (`cast cure undead at @m`), `zload buff unholy courage at minions`
-  keeps a buff on them, and **ctrl+\*** (`zcorpse`) uses a corpse best: bone armour, surgery,
-  the spirit, else your corpse action. `zload minions on` sends them in with your opening.
+- **Necromancers** can check their undead, dark servant and spirit with `zminions` or on the
+  PARTY card. It shows health, chains, opponents and a red “surgery” when needed.
+  `cast cure undead at @m` targets the first available minion here. If a follower shows
+  “not here”, use `look` to check the room. “Shared name” means the same word could target
+  someone else. `@m`, rebuffs and surgery skip that follower. `zload buff unholy courage at minions`
+  keeps a buff on your minions. `zload minions on` includes your servant and golem in your opening.
+  Each press of **ctrl+numpad \*** (`zcorpse`) tries bone armour first, then surgery, then
+  feeding your spirit, then the corpse action for your current role.
 - **Ogre mages with parallel process:** a spell and a skill going on at once each get a chip, and
   each chip goes when its own ability ends. With `zload dual on`, **\*** sends whichever of the two isn't going.
 - **Buffs on your party:** `zload buff iron will at tank` (or `at party`) keeps a buff up on
@@ -307,10 +349,15 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Spell shortcuts:** `iw` casts iron will, `psc goblin` psychic crush at the goblin, and about
   340 more. `zshort` lists those your reinc has. `bond robes` (or `bond kyte sword`) casts bond
   of fates, and `bene shard in sword` embeds a shard with benediction of embedding.
-- **Kill target:** `zt on` picks it from each room's monsters; `@t` in any command and the
-  shortcuts use it. Behind a tank it follows what a party member calls ("TARGET: { orc }",
-  "brawl goes at orc", "--> orc"), also for monsters listed only by their looks; `zt party off`
-  stops that. `zt on` skips `servant` and numbered forms like `servant 2` while a
+- `zui lookup fs` shows what a shortcut or effect tag means. If several abilities share it,
+  click a name for details. Lookup includes your words from `zshort add` and `user.lua`.
+- **Kill target** — `zt` shows your current target and where it came from. `zhelp zt` lists the
+  commands. Use `zt guard 2` to select the second guard by hand, `@t` to use that target in a
+  command or shortcut, and `kt` to attack it.
+  With `zt on`, the target comes from the room's monsters. A party member's call such as
+  "TARGET: { guard 2 }" takes priority until you move, the monster leaves or the caller leaves
+  the party. If different monsters match, a call needs a number. Use `zt party off` to ignore calls.
+  `zt on` skips `servant` and numbered forms like `servant 2` while a
   necromancer's Dark servant is in the room. This applies to party calls and run targets too.
   A monster listed only by its looks learns its name when it dies in a fight, and a
   KYA teaches the word you cast it at. A KYA of a monster with a vulnerability on it (yours, or
@@ -322,22 +369,34 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   One-hit kills can qualify through a recognized finishing attack or a personal XP award.
   Settings without a role are shared defaults. Use `zloot solo corpse tineat` for a party of one
   and `zloot tank corpse none` to skip the built-in corpse action when you lead others. Use `zloot member on` to
-  enable your settings when someone else leads. `zloot help` shows how to set destinations and
+  enable your settings when someone else leads. `zhelp zloot` shows how to set destinations and
   commands for each role.
   When a target dissolves into ectoplasm, `zloot into bag` picks up items from the ground into your bag.
   Your party's arrows go back to them before the loot is stowed.
 - `zwarn on` highlights the start of an enemy spell or skill in the combat log and shows
   **FOE SPELL** or **FOE SKILL** in the vitals bar for your current target. Warnings can begin
   before your first hit if you open with an attack or an enemy announces it is attacking you again. Fleeting Auguries
-  can reveal the name. Use `zwarn off` to turn warnings off or `zwarn help` to see your
+  can reveal the name. Use `zwarn off` to turn warnings off or `zhelp zwarn` to see your
   settings and examples for nearby monsters, muted abilities and custom phrases.
-- **Telling the party:** `zsay` sets where ZombieUI says what it notices, alone and in a party:
-  only to you, with `think`, or in the party. In a party your vulnerabilities (shattered wards
-  and curses too), a buff of yours dropping, combat trance or berserk about to end, burning,
-  being thrown or tossed out, big attack warnings, boss mechanics (stomps, breaths, adds, waves,
-  shelters), interrupts and KYA go to the party, and your fatigue, bless and aura detections with
-  `think`.
-  `zsay vulns party think` changes one. Nothing is said while you are away from the keyboard.
+- **Tur Loc.** `zturloc` shows Loc Ecsuram, Magus, recovery times and how often your
+  stances have worked. `zdef` tries one defence, preferring Absence and using only Reaction
+  for an incoming area spell. While either defence is active, `zdef` shows how long it
+  can last. See `zturloc details` for timing and `zhelp zturloc` for commands.
+- **Party settings.** `zparty` shows your role, the settings confirmed by the game and your
+  choices for playing alone, leading or joining a party. Use `zhelp zparty` for examples.
+  `zparty auto on` applies your choices now and after your party commands. This is off
+  by default. You can check your autoloot setting with `set`. Use `zparty member autoloot keep`
+  to leave it unchanged when you join.
+  Passing the lead changes only short score. A promotion by another player leaves both
+  settings alone. `zparty auto off` cancels waiting changes.
+- **Party announcements.** `zsay` shows your channels and marks the current group. Use
+  `zsay dropped` to check buff drops or `zhelp zsay` for all kinds and examples. Only you see
+  `here`. Everyone in the room sees `think`. By default, everything stays private when alone
+  or in a party of one. In a larger party, fatigue, bless and aura reports use `think`,
+  mastery points stay private and the rest go to party chat.
+  `zsay warnings party here` keeps attack warnings private while grouped. `zsay reset` restores
+  the defaults. Sharing requires input in the last 30 seconds. Messages expire after four
+  seconds and are dropped if you change parties or switch off sharing for that kind.
 - ZombieUI learns each monster's attacks, debuffs and major heals from its magic words and
   combat messages. The warning shows the likely ability, whether it may affect an area,
   the estimated time to land and observed damage when known. A monster whose only known
@@ -377,7 +436,7 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   that type's tally, `clear least` forgets the least rankings and `clear kya` clears the
   readings together. The editor lists other fields you can clear, including `xp`, `fight`,
   `gold` (corpse), `money` (carried), `consider`, `abilities` and `damage`.
-- **Start with `znpc filters`** for the filter list and examples. Try `znpc no undead exp 1m-2m`
+- **Start with `zhelp znpc filters`** for the filter list and examples. Try `znpc no undead exp 1m-2m`
   for monsters worth 1M to 2M XP, excluding marked undead. `no` and `not` mean the same thing.
   Checking help keeps your results available for `zrun fromnpc`.
 - `znpc exp 1m-5m` (or just `znpc 1m-5m`) lists every monster you know worth that much, the most
@@ -435,7 +494,7 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   refusals.
 - **Magic words** in casts are shown as the spell's name (`zwords off` keeps the game's).
 
-More: `zui help fighting` and `zui help targets`.
+More: `zhelp fighting` and `zhelp targets`.
 
 ## Selling, chests and training
 
@@ -444,12 +503,12 @@ More: `zui help fighting` and `zui help targets`.
   would be sent first. You choose the sources (bag, disc, mule, servant), what to protect, and
   whether to deposit at a bank or booth. When inventory is included, its loot sells first to
   make room for protected items from containers. If a transfer is too heavy, make room and
-  use `zsell retry`. `zsell help` explains each option.
+  use `zsell retry`. `zhelp zsell` explains each option.
 - `zchest open`, `zchest stash` and `zchest get` handle every chest in a castle room at once.
 - At a guild trainer, `list skills` and then `train all skills` (or `study all spells`) trains
   everything to the guild's maximum.
 
-More: `zui help selling` and `zui help chests`.
+More: `zhelp selling` and `zhelp chests`.
 
 ### Mastery progress
 
@@ -472,6 +531,9 @@ tracked, earlier lives' too.
 
 ## Cards and information
 
+- **CHARACTER** shows your race, level, guilds and loadout. Use `zchar` to see your spells
+  and skills with their percentages. After training or a reinc, use `zchar refresh` to read
+  them again. If a list is cut short, the last complete list stays in place.
 - **PARTY** follows joins, leaves and leaders as they happen, with each member's hp and sp.
 - **BUFFS** groups your buffs and timers by type, a row each with its state on the right.
   Missing buffs from your loadout are listed first in red as down, and a line says when you
@@ -479,9 +541,18 @@ tracked, earlier lives' too.
   Arts and Spellblade effects stop showing as active as soon as `gcstop` or `sbdispel` confirms they ended.
   Rune of attunement shows its active stack count. A notice in the main window shows how
   long each stack lasted and how many remain when it drops.
-  **STATS** shows your score (read again when a buff that moves a stat goes up or down; in a
-  fight, once it is over), and
-  **SESSION** this session's exp, kills, deaths, the reboot and the time of day.
+- **STATS** shows how your stats have changed since your last fresh login or `stats reset`.
+  Returning from link death keeps that baseline. When a buff affects a stat, the card
+  updates after the change or at the end of the fight.
+- **SESSION** shows this session's exp, kills, deaths, the reboot and the time of day.
+- `zui time` shows the game clock, today's daylight changes and when the next season begins.
+  Countdowns use real time. A question mark means the clock is an estimate. Click **sync** or
+  use `zui time sync` to walk to the ZombieCity clocktower and look at the clock.
+  `zui time chip off` hides the clock under the main window and keeps it on **SESSION**.
+- `zui bless` shows who blessed you and what you received this reboot. If a gift was missed,
+  use `zui bless gifts` or `zui bless sacrament gifts`. Click a gift to put the correction in
+  your input line, then press Enter to record it. Quitting costs you the gift and leaves it
+  used up until the reboot. Returning from link death keeps it.
 - The status bar puts **YOU STUNNED** in red and **TARGET STUNNED** in amber ahead of the fight
   details. **YOU STUNNED** stays until you break out of the stun, hit back (some foes fake a
   stun), die or reconnect, even when nothing is said meanwhile; a stun your inner strength, stun resistance or iron will stops shows
@@ -489,31 +560,91 @@ tracked, earlier lives' too.
   The bar also shows poison and scars.
 - `zui layout` rearranges the cards, map and chat around the main window. A card is only as
   tall as what it shows, and the map or chat takes the rest (`zui layout fit off` to turn it off).
+  Use `zui layout edit` to drag blocks, tabs and dividers. Double-click a divider to give both
+  sides equal room. Drag a block onto **hide** to put it on the editor bar, then drag it back
+  when you need it. The arrows on the bar show more hidden blocks.
+  `zui layout undo` and `zui layout redo` work across mouse and command changes, up to ten
+  steps, even after you click **done**.
+- `zui chat` lists the feeds and channels. Use `zui chat sales Trade` to give sales its own
+  tab, or `zui chat scrollbar on` to show scrollbars. From the third time a player repeats a
+  party message, it stays in the main window only. Use `zui chat repeats` to keep a particular
+  message on the tabs or `zui chat repeats off` to show all repeats there.
 
-More: `zui help you`.
+### Tales
+
+`zui tales` shows how much of each of this season's five tales you've heard since the reboot.
+Use `zui tales all` for all four seasons or `zhelp tales` for the commands. If you heard a
+tale elsewhere, mark it with `zui tales heard frailty`. A short name works when it identifies
+one tale. Use `zui tales unheard frailty` to clear that tale's progress.
+
+Elves can start the five tales with `recite season` or choose a season with `recite bors`.
+Each next tale waits eight seconds after a fresh report of full rest. If a tale pauses,
+`zui tales` shows your place and `zui tales next` resumes there. Use `zui tales stop` to
+cancel the remaining tales.
+
+More: `zhelp you`.
 
 ## Exploring helpers
 
-- `xa <thing>` tries every way of examining something (look, search, push, pull, turn...).
-- `sea` searches the room, and `open doors` opens doors in all directions.
-- `znotice` lists optional notices (arena, puzzles, gates, timers), and `zhl add <text>`
-  highlights lines.
+- `xa <thing>` tries exploration verbs such as look, search, push, pull and turn.
+- `sea` searches the room. `sea walls` checks each wall and `open doors` tries all eight directions.
+- `lbox` opens box 1 and takes its contents. `lbox 4` does that for boxes 1 through 4, with a limit of 30 boxes.
+- `loop read sign 3` sends `read sign 1`, `read sign 2` and `read sign 3`. The limit is 50 commands.
+- `xa` and `loop` accept `@t` for your target and `@m` for your minion. Use `zhelp xa` for the command list.
+- `znotice` lists your notice settings and countdowns. Try `znotice ring on` for the
+  40-minute recharge reminder. `znotice dimension on` shows gate openings and reminds
+  you after 3m 50s. Gate duration varies. Turning a notice off cancels its reminder.
+- `zhl` lists your numbered highlights. `zhl add <text>` highlights every exact match,
+  including punctuation and capitals. `zhl del 1` removes the first one.
+- `zhelp znotice` and `zhelp zhl` show examples for both commands.
 
-More: `zui help exploring`.
+### Item readings and shortcuts
+
+Weapon familiarity (0–32), red glow (0–8) and shard power appear beside the item's
+description. A range such as `power 10-12` means the wording covers several power levels.
+
+- `zfood` lists bazaar foods. Search for a name or effect with `zfood +spr`.
+- `zconc` lists concoctions. Search by symbol, name or effect with `zconc spell haste`.
+- `de str` drinks a strength elixir. `aps fire` applies a fire resistance salve,
+  `smear fire` smears it and `smear paste` uses paste of elemental preservation.
+  `zhelp zfood` and `zhelp zconc` list the shortcut words.
+
+More: `zhelp exploring`.
 
 ## When you die
 
-ZombieUI holds still while you are a ghost: it sends nothing, and the map keeps your place.
-`goto` still walks you, over water too. You're seen as alive again at your first prompt
-(`zui alive` if it ever misses it).
+When you die, ZombieUI stops your walk and keeps your place on the map. As a ghost you can
+start a new `goto`, even across water. Quiet commands wait until you're alive again.
+
+A resurrection message or your first data prompt brings the cards back. If they still say
+you're dead, type `zui alive`. ZombieUI checks your effects again and shows the XP you lost
+on the SESSION card when it has readings from before and after the death.
 
 ## Sharing
 
 `zshare export map` (or `area here`, `run <file>`, `npcs`) writes a file you can give other
-players. `zshare import <file>` shows what it would add, `zshare apply` adds it, and
-`zshare undo` takes it back. Only game facts are shared: never your notes or exp.
+players. Your character's home and castle shortcuts, personal NPC notes and exp stay
+private. Run exports include targets and warnings. Use `zshare export run <file> notes`
+to include the author's name and the notes for the run and its stops.
 
-More: `zui help sharing`.
+Use `zshare export area here npcs` to include NPC sightings and guarded exits only
+in this area and its zones. A run file keeps sightings along its route. To share all
+known sightings of the run's targets, use `zshare export npcs run <file>`.
+
+`zshare import <file>` previews what the file would add. Read the commands listed for
+exits, places and rides before typing `zshare apply`. If you both have a place called
+bank, `zshare take place bank as westbank` keeps yours and adds theirs as westbank.
+Changing a room match can reset a place choice. Review the new preview before applying.
+
+If a destination, sighting or guarded exit changed since the preview, import the file
+again to review the new plan. For a paused import, retry with `zshare apply`.
+`zshare undo` takes back the latest import and keeps later edits. For older imports,
+ZombieUI tells you which entries it kept because the history couldn't verify them.
+
+If a file is busy during undo, close it and type `zshare undo` again. ZombieUI remembers
+which steps finished, even after a restart. `zshare list` shows which import you can undo.
+
+More: `zhelp sharing`.
 
 ## Your data
 
@@ -521,14 +652,23 @@ Everything that is yours lives in `<profile>/zui_data/`: settings, map, places, 
 loadouts, NPC knowledge and your own `user.lua`. Updates never touch it. The map that comes
 with ZombieUI is added to yours, never replacing it.
 
+Type `zui user` to open `user.lua`. The examples show how to add shortcut words, effect
+messages, loadout presets and names for magic words. Save the file and type `zui reload`.
+Remove a definition and reload to undo it. If an edit fails to load, ZombieUI shows the
+error and keeps the last working definitions for this session.
+
 ## Help
 
-Type `zui` and click a topic to choose a section. Try `zui help zrun fromnpc` for one command
-or `zui help find undead` to search across topics. `zui help runs` opens the entire Runs topic.
+Type `zhelp` and click a topic to choose a section. You can also go straight to a page.
+
+- `zhelp runs` lists the sections in the Runs topic.
+- `zhelp zrun` shows the command guide. `zhelp zrun fromnpc` opens the section about making runs from NPC searches.
+- `zhelp loadout` and `zhelp zload` open the same guide.
+- `zhelp find undead` searches topics and guides. Add more words to narrow the results.
+- `zhelp full` lists commands by topic. `zhelp full runs` and `zhelp full zload` show every section on one page.
 
 Blue links in help open related sections. Click a yellow command example to put it in your
-input line for editing. Press Enter when you're ready to send it. Commands such as
-`goto help`, `zrun help` and `zsell help` show more examples. In command
-syntax, replace angle-bracketed names like `<place>` with your own values and omit
+input line for editing. Press Enter when you're ready to send it.
+Replace angle-bracketed names like `<place>` with your own values and omit
 square-bracketed options you do not need.
 ZombieMUD has its own `map` command, so the mapper's commands are `zmap`.
