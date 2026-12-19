@@ -477,10 +477,12 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   are no plain kills. `znpc carried 2k+` uses the separate amount reported by KYA.
   `has gold` and `has carried` require a reading. `sort gold` and `sort carried` put missing
   amounts last. Use `znpc find "gold"` to search for the word in a name.
-- Search results line up in columns. Long names end in `…` to leave space for the readings.
-  Hover for the full name and summary or click for the record. Narrow windows give priority
-  to the fields you filtered or sorted by. In the XP
-  column, `~` marks gained XP and `est` marks an estimate.
+- The **Area** column shows where each NPC was seen in the most rooms matching your search.
+  When you choose an area, it appears once in the heading. Hover over an NPC to read
+  shortened names in full and see its summary, including the target word if known.
+  Click for the record.
+  Narrow windows shorten long names with `…` and give priority to the fields you filtered
+  or sorted by. In the XP column, `~` marks gained XP and `est` marks an estimate.
 - `znpc find is undead align evil` includes every degree of evil, including Demonic.
   `align good` includes Angelic. Use `align good,neutral` for either group, `align "very evil"`
   for one exact reading or `align unknown` for missing readings. Your corrections take priority.
