@@ -87,7 +87,9 @@ button shows the city's own plan with you on it.
   A longer line can still be a single step.
 - **Repairing a map** starts with `zmap repair` in a mapped room. Check the preview before
   using `zmap repair apply`. It saves a backup and applies the changes shown. A layout fix
-  moves rooms. A repeated path can be merged when the turns, descriptions and exits agree.
+  moves rooms. In Maestar, the pier ladder leads down to the frozen sea. A repair can move
+  the ice and connected inlets below the pier while keeping room numbers and exits.
+  A repeated path can be merged when the turns, descriptions and exits agree.
   Each merge removes the first room number shown and carries its visits and sightings to the
   second. Saved places and runs that use the first number block the merge. A suspected false
   loop can be reopened on a known grid. Walk the two exits again to map where they lead.
@@ -537,6 +539,19 @@ this reboot. **Progress** counts uses since the last point, or awards for a mast
 history only. Hover over a blue name for the full reading. Click it or type
 `zmastery progress daggers of ice` to see the counts, training abilities and recent history.
 
+`zmastery ranks` opens a guild directory. Click a guild or type `zmastery ranks bard` for
+its titles and how to check your own. The lists include guilds you have never played.
+For example, look at your character for Bard, use `dkinfo` for Death Knight or read
+`path info` and `path progress` for Ranger. The latest readings appear in `zmastery`.
+Monk belt colours are a reference list.
+
+For Psionicist, type `psi_score` in game and open `zmastery psi`. **Energy** includes
+gains seen since the last score. **Reboot** counts only gains seen this reboot.
+**To next** estimates the points left to the next star. A `~` marks a star estimated
+between scores. A fresh score replaces the totals and confirms the stars. Check again
+after a path change or a session elsewhere. `zmastery ranks psi` shows the four colours,
+their effects and star targets. Rank and energy readings stay private to your character.
+
 **Next point** shows how many uses may be left. Each sample is a complete interval between
 points. `2/3 samples` means the tracker needs one more before it can estimate. `Partial`
 means some uses may be missing. `Varies` shows the range of uses per point in recent intervals.
@@ -555,7 +570,8 @@ masteries from earlier lives and other factions.
 
 Use `zmastery maxed <ability>` to stop counting a maxed mastery. `zmastery maxed` lists
 those masteries. `zmastery unmaxed <ability>` or a later point starts counting it again.
-`zmastery reset` clears this reboot's point summary and keeps your progress history.
+`zmastery reset` clears this reboot's point summary and energy gains. It keeps your progress
+history, ranks and path totals.
 Resetting a guild's masteries in the reset room starts its tracking again from 0.
 Only intervals after that reset count toward estimates.
 
@@ -648,9 +664,21 @@ More: `zhelp exploring`.
 When you die, ZombieUI stops your walk and keeps your place on the map. As a ghost you can
 start a new `goto`, even across water. Quiet commands wait until you're alive again.
 
+The death recap shows your last known HP and SP, recent HP changes and the final moments
+of the fight. It names a likely cause only when the combat messages point to one.
+Your target may be a different opponent. HP changes are measured between readings and
+can include several attacks or a heal.
+
+- `zdeath` reopens the latest recap. Click an NPC or ability for local details.
+  When you're alive, **[?]** asks the game for spell or skill help.
+- `zdeath details` shows up to 15 seconds of combat, including interrupted casts,
+  stuns and effects wearing off.
+- `zdeath history` lists the last ten deaths for this character in this profile.
+  Click a date or use `zdeath 2` and `zdeath details 2` for the previous death.
+
 A resurrection message or your first data prompt brings the cards back. If they still say
 you're dead, type `zui alive`. ZombieUI checks your effects again and shows the XP you lost
-on the SESSION card when it has readings from before and after the death.
+on the SESSION card and in the recap when it has readings from before and after the death.
 
 ## Sharing
 
