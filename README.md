@@ -76,8 +76,12 @@ button shows the city's own plan with you on it.
 - **Exploring:** `zmap next` walks to the nearest exit you haven't tried and tries it. It
   opens closed doors on the way. If a guard or lock stops you, the next press tries elsewhere.
   `zmap next blocked` shows what stopped you, and `zmap next retry` tries those again.
-- **New areas** are named after their outworld entrance. `zmap entrance` lists the entrances
-  you haven't mapped yet, and `zmap entrance next` walks to the nearest.
+- **New areas** are named after their outworld entrance. `zmap entrance` lists up to 20
+  unmapped entrances, and `zmap entrance next` walks to the nearest.
+  `zmap entrance all` groups unmapped, mapped and skipped entrances. Click a name to walk
+  there. An asterisk marks an unnamed entrance shown by its mapped area. Each group is
+  ordered by straight-line distance from the outworld square shown, or by name when
+  no reference square is known. The walking route can be longer.
   Use `zmap entrance X,Y <name>` to name one and `zmap entrance clear X,Y` to remove its name.
 - **Room spacing** leaves more space for crowded junctions and dead ends, including in Fiends.
   A longer line can still be a single step.
@@ -183,8 +187,13 @@ stop from wherever you are, but walking on and fighting stay with you.
   each. Within an area, the room with the most visits showing that NPC wins. More kills there,
   then the latest sighting, break ties. Once the planned kills are done, the run leaves any
   remaining copies alone.
-- `zrun info` lists every stop with what you know of its monsters. `zrun go 3` or
-  `zrun go orc` walks to a stop.
+- `zrun info` marks your current stop and lists the targets and XP at each stop.
+  Click a stop to walk there or a target for NPC details. If several NPCs share a
+  target word, click a name in the list to see its record. **[x]** puts the removal
+  command in your input line for confirmation. `zrun go 3` or `zrun go orc` walks to a stop.
+  Stop XP excludes optional targets. `?` means unknown XP and `+?` marks a partial sum.
+  `~` marks XP gained when base XP is unknown. A target without a fixed count contributes
+  one kill to the minimum shown with `≥`.
 - `zrun return` walks back to your current stop after a detour or resurrection and keeps your progress there.
 - `zrun info <run>` sums a run up before you take it: its areas, how many moves a round takes,
   guards on the way, every monster with exp, fight time, weakest resist and dangers, a difficulty
@@ -257,8 +266,10 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Loadouts** decide what the number pad casts: **\*** attacks, **shift+\*** opens a fight,
   **.** rebuffs, **ctrl+.** heals. Build one with `zload build`. Each reinc can have several.
   `zload` shows just your active loadout, with one numbered row per buff. Use `zload unbuff 1` to remove the first buff.
-  Use `zload details` for XP limits, chains and buff timers, `zload sets` to switch loadouts,
-  and `zhelp zload` for keys and examples.
+  Use `zload details` for XP limits, chains and buff timers. Stacks show how many are up
+  and how many you keep, so `1/2` means one more is needed. A `~` marks an estimated time.
+  Click an ability name for details or `[?]` for in-game help.
+  Use `zload sets` to switch loadouts and `zhelp zload` for keys and examples.
   Rebuff sends the next missing buff immediately unless that spell or skill is already underway.
   Golden mantle, Radiant aegis, Golden dawn and Spellblade's ardor cover conflicting loadout
   buffs while active. Those buffs become eligible again when the stance ends.
@@ -330,7 +341,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   each chip goes when its own ability ends. With `zload dual on`, **\*** sends whichever of the two isn't going.
 - **Buffs on your party:** `zload buff iron will at tank` (or `at party`) keeps a buff up on
   others. The PARTY card counts down the estimated time. A grey `?` means the timer ran out and
-  the buff's status is unknown. `zbuffs` shows what is due for another cast.
+  the buff's status is unknown. `zbuffs` shows the next buff and target for `rb`, even when
+  you're first. Each party member's rows show stacks, state, estimated time left and the
+  tag from the card. The table below shows how each duration was estimated.
   The card also reads party announcements such as `{ SOP OFF 1/2 }` and `{ IW OFF (1800) }`.
   These update stacks and drops, and reported uptimes help estimate later casts on that member.
   With `zsay dropped`, ZombieUI includes the elapsed time for timed buffs it saw land and expire,
@@ -346,11 +359,15 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   landing you saw keeps its timer and gets at least 90 seconds from the scan. A stack known only
   from a scan or report gets an estimated 10 minutes from the latest reading. In a party the list
   is said with `think` (`zsay aura party here` keeps it to you).
-- **Spell shortcuts:** `iw` casts iron will, `psc goblin` psychic crush at the goblin, and about
-  340 more. `zshort` lists those your reinc has. `bond robes` (or `bond kyte sword`) casts bond
-  of fates, and `bene shard in sword` embeds a shard with benediction of embedding.
+- **Spell and skill shortcuts** — Try `iw` for iron will or `psc goblin` for psychic crush at
+  the goblin. `zshort` groups active shortcuts by `cast` and `use`. Click a name for details.
+  **Search** finds words and abilities, including inactive shortcuts. Try `zshort all shield`.
+  `bond robes` (or `bond kyte sword`) casts bond of fates, and `bene shard in sword` embeds
+  a shard with benediction of embedding.
 - `zui lookup fs` shows what a shortcut or effect tag means. If several abilities share it,
   click a name for details. Lookup includes your words from `zshort add` and `user.lua`.
+  Try `zui lookup leadership` to compare the first level and training limit at each guild.
+  Your own guilds appear in green. Click a guild for the levels where its limit rises.
 - **Kill target** — `zt` shows your current target and where it came from. `zhelp zt` lists the
   commands. Use `zt guard 2` to select the second guard by hand, `@t` to use that target in a
   command or shortcut, and `kt` to attack it.
@@ -493,6 +510,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   proves the stun: ZombieUI then sends nothing of its own until it is over, and hides those
   refusals.
 - **Magic words** in casts are shown as the spell's name (`zwords off` keeps the game's).
+  Browse `zwords list` by letter or page, or search for a spell or phrase with `zwords shield`.
+  A `+4` means four other spells share those words. Hover for every name. Click a spell
+  to edit the name for that phrase in your input line.
 
 More: `zhelp fighting` and `zhelp targets`.
 
@@ -512,28 +532,40 @@ More: `zhelp selling` and `zhelp chests`.
 
 ### Mastery progress
 
-`zmastery` shows points this reboot and live usage tracking. Use `zmastery progress daggers of ice`
-for the counts since the last point, recent intervals, and an estimated range once enough have
-been observed. The tracker learns from your own play which spells and skills earn each mastery:
-the ability you had just used when a point came is counted from then on, for every mastery it
-earns. An estimate appears only when your recent intervals agree; masteries whose points come at
-random show their spread instead. When a mastery is maxed, `zmastery maxed <ability>` stops
-counting it, and a later point for it starts counting again. Resetting a guild's masteries in
-the reset room starts its tracking again from 0, and only what comes after counts toward
-estimates. Watery Breath shows casts and damage ticks separately, with estimates in casts.
-`zmastery` lists the masteries of the guilds your score shows now (and your race's). Every
-sorcerer mastery is gained in one faction, whichever spell uses it, and a spell's own mastery
-in the spell's faction, so a sorcerer sees their faction's: Order's with a level in Order,
-Chaos's with a level in Chaos, Balance's with a level in Balance and none in Order or Chaos.
-A mastery that got a point this reboot is always listed. `zmastery all` lists every mastery
-tracked, earlier lives' too.
+`zmastery` groups masteries by guild, with this reboot's gains first. **Pts** shows points
+this reboot. **Progress** counts uses since the last point, or awards for a mastery with
+history only. Hover over a blue name for the full reading. Click it or type
+`zmastery progress daggers of ice` to see the counts, training abilities and recent history.
+
+**Next point** shows how many uses may be left. Each sample is a complete interval between
+points. `2/3 samples` means the tracker needs one more before it can estimate. `Partial`
+means some uses may be missing. `Varies` shows the range of uses per point in recent intervals.
+
+The tracker learns from your own play which spells and skills earn each mastery.
+When a point comes, it records the ability you just used and counts later uses toward
+each mastery it earns. An estimate appears only when your recent intervals agree.
+Watery Breath shows casts and damage ticks separately, with estimates in casts.
+
+`zmastery` lists masteries for your current guilds and race, plus anything that earned
+a point this reboot. Sorcerers see shared masteries and those of their faction. A spell can
+use another faction's mastery, but you earn points for it only in that faction. A spell's
+own mastery belongs to the spell's faction. A level in Order or Chaos selects that faction.
+Balance needs a level in Balance and none in Order or Chaos. `zmastery all` includes
+masteries from earlier lives and other factions.
+
+Use `zmastery maxed <ability>` to stop counting a maxed mastery. `zmastery maxed` lists
+those masteries. `zmastery unmaxed <ability>` or a later point starts counting it again.
 `zmastery reset` clears this reboot's point summary and keeps your progress history.
+Resetting a guild's masteries in the reset room starts its tracking again from 0.
+Only intervals after that reset count toward estimates.
 
 ## Cards and information
 
 - **CHARACTER** shows your race, level, guilds and loadout. Use `zchar` to see your spells
-  and skills with their percentages. After training or a reinc, use `zchar refresh` to read
-  them again. If a list is cut short, the last complete list stays in place.
+  and skills with their percentages. Click a name for its lookup or the gold `[?]` beside
+  it for in-game help. Hover over a shortened name to see it in full.
+  After training or a reinc, use `zchar refresh` to read
+  the lists again. If a list is cut short, the last complete list stays in place.
 - **PARTY** follows joins, leaves and leaders as they happen, with each member's hp and sp.
 - **BUFFS** groups your buffs and timers by type, a row each with its state on the right.
   Missing buffs from your loadout are listed first in red as down, and a line says when you
