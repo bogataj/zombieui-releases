@@ -129,6 +129,14 @@ More: `zhelp map`.
   On a city plan, click a name such as Bank, Tinker or Adv.Guild to walk into the building.
   If several doors are equally close, pick the building once. The map remembers your choice.
   If the map has no known door for that name, you stay where you are. Click a street to walk there.
+- On short, known stretches, `goto` and runs send up to four direction commands together
+  and show one prompt at the end of the group.
+  At an ordinary mapped door, the walk sends `open` and the crossing together even if the
+  door was open last time. If you type `zstop` or something blocks the way, moves already
+  sent can still go through.
+- On the mapped route into Varalor, the walk asks for a flute on the southern shore,
+  picks it up and plays it at the mushroom patch. It checks where you landed with
+  `look` before heading into the village.
 - Long walks switch to brief mode and restore verbose mode afterwards if you started in verbose.
   `goto brief off` disables this for ordinary walks. Following a party leader puts the game in brief mode.
   Your first step of your own after it switches verbose back on. `zstop` stops a walk.
@@ -197,6 +205,7 @@ stop from wherever you are, but walking on and fighting stay with you.
   `~` marks XP gained when base XP is unknown. A target without a fixed count contributes
   one kill to the minimum shown with `≥`.
 - `zrun return` walks back to your current stop after a detour or resurrection and keeps your progress there.
+  A `goto` back to that stop also keeps your progress if you pass through the next stop on the way.
 - `zrun info <run>` sums a run up before you take it: its areas, how many moves a round takes,
   guards on the way, every monster with exp, fight time, weakest resist and dangers, a difficulty
   once you have considered enough of them, and your own finished rounds (time, exp, deaths).
@@ -322,8 +331,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Healing chains.** A targeted heal sets a game chain to repeat the same spell or skill at the
   same recipient. This works with `hl`, heal shortcuts, and direct commands such as
   `cast major heal at me` or `use attend wounds at ally`. Spells keep their `try` speed.
-  A new heal with that ability replaces its existing chain. Targetless heals and one-off cures
-  are skipped. Use `chain list` to see your chains or `chain remove <ability>` to remove one.
+  Repeating a heal reuses its confirmed chain. Changing the recipient or speed replaces it.
+  Targetless heals and one-off cures are skipped. Use `chain list` to see your chains
+  or `chain remove <ability>` to remove one.
 - **Spells and skills that go on:** cryokinesis, molecular agitation, Watery breath and Black
   death show while they run (in a fight in the target's place), kiru and hurl axes until their
   last hit, and the chain after each is named. In a fight **\*** asks for a second press before
@@ -391,7 +401,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   enable your settings when someone else leads. `zhelp zloot` shows how to set destinations and
   commands for each role.
   When a target dissolves into ectoplasm, `zloot into bag` picks up items from the ground into your bag.
-  Your party's arrows go back to them before the loot is stowed.
+  Your party's arrows go back to them before the loot is stowed. Each batch shows one final
+  prompt. Leaving the room or changing the active loot settings cancels pending actions.
+  Type `zloot` to see why the last eligible kill was skipped.
 - `zwarn on` highlights the start of an enemy spell or skill in the combat log and shows
   **FOE SPELL** or **FOE SKILL** in the vitals bar for your current target. Warnings can begin
   before your first hit if you open with an attack or an enemy announces it is attacking you again. Fleeting Auguries
