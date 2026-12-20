@@ -103,8 +103,9 @@ button shows the city's own plan with you on it.
   on every visit. They are mapped by position. `zmap vary on` marks another such area.
 - **Hidden exits:** a way out a room doesn't list is mapped when you type it with a movement
   word (`enter cave`, `climb tree`, `squeeze through`). For commands such as `press opal`,
-  use `zmap via <command>`. It sends the command and links where it leads. If the game shows
-  no room, type `look` to place the destination.
+  use `zmap via press opal` the first time. It sends the command and links where it leads.
+  If the game shows no room, type `look` to place the destination. On later visits,
+  typing `press opal` follows the link saved in the room you leave.
 - **Goblin Casino:** the map knows the slot bandit's jackpot chute. With mapping on,
   the landing starts its own map area. Go `up` from the landing to return to the One-eyed Cyclop.
 
@@ -589,8 +590,17 @@ The prism selects Order, the globe selects Chaos and the scales select Balance.
 `zmastery` recognizes the choice when you take the object or from your `score` once
 you reach Order 1, Chaos 1 or Balance 6. Everyone starts with the same five Balance levels.
 
-Only abilities from your chosen faction count toward their listed masteries. Bond of Fates
-trains Order from Chaos in Order. Magical Storm trains that same mastery in Balance.
+Your chosen faction determines which masteries you can gain. A spell from another faction
+can still train your skills. For example, Symmetry in Body trains **Evocation** in Order,
+**Invocation** in Chaos and its own spell mastery in Balance. In Order, both Bond of Fates
+and Magical Storm train Order from Chaos. You keep your points and counts when you update.
+Older intervals affected by the faction correction show as `Partial` and stay out of estimates.
+
+Each successful heal in a Symmetry in Body chain counts separately.
+Daggers of Ice counts when the daggers fly at a target. Hovering daggers give no progress.
+A resisted or reflected Silence and a missed Wildfire give no mastery progress.
+Detect Magical Potential can still train Spellcraft when the reading fails.
+
 Click a mastery to see the spells that trained it this interval. Chaos Lance and Missile Storm
 each pick two random masteries. Only a point reveals which mastery to count for those casts.
 
