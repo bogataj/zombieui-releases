@@ -89,6 +89,8 @@ button shows the city's own plan with you on it.
   using `zmap repair apply`. It saves a backup and applies the changes shown. A layout fix
   moves rooms. In Maestar, the pier ladder leads down to the frozen sea. A repair can move
   the ice and connected inlets below the pier while keeping room numbers and exits.
+  In Barbarian Village, the repair can shift the village one square north to make room
+  for the two forge chambers drawn below the southern wall.
   A repeated path can be merged when the turns, descriptions and exits agree.
   Each merge removes the first room number shown and carries its visits and sightings to the
   second. Saved places and runs that use the first number block the merge. A suspected false
@@ -106,6 +108,11 @@ button shows the city's own plan with you on it.
   use `zmap via press opal` the first time. It sends the command and links where it leads.
   If the game shows no room, type `look` to place the destination. On later visits,
   typing `press opal` follows the link saved in the room you leave.
+- **Village gate and forest path** – Use `zmap via say friend` at the steel gate.
+  The dwarf pushes you through, so skip the extra northeast step. At the bend outside
+  the wall, `zmap via follow path` leads southeast into the forest. Both crossings
+  stay on the road's level. If an older map puts either one upstairs, walk back once
+  to confirm the return and use `zmap repair` to preview the correction.
 - **Goblin Casino:** the map knows the slot bandit's jackpot chute. With mapping on,
   the landing starts its own map area. Go `up` from the landing to return to the One-eyed Cyclop.
 
@@ -244,6 +251,15 @@ stop from wherever you are, but walking on and fighting stay with you.
 - Arriving at a stop says what its monsters do (stuns, summons...). On the way to a stop you
   cleared not long ago, you're told when, and how long its monsters took to come back before.
 - After a few rounds, `zrun info` names the stops that give the least exp for their time.
+- **Review a run** with `zrun review` or `zrun review ghosts` for another script. The latest
+  round appears with up to five previous full rounds with the same race and guilds.
+  Changing loadouts or leveling up keeps the group together. Recording starts at stop 1.
+  Earlier totals stay under Lifetime.
+- **Rounds** opens the dated history. **Race & guilds** compares groups. Choose **Compare**
+  or type `zrun review ghosts compare 3 2` for two rounds, or `zrun review ghosts compare A B`
+  for two groups. **Stops** includes the way to the next stop. **Largest changes** shows
+  where time went up or down alongside the kill count. **Combat** shows time fighting,
+  low HP and SP, stuns and interrupted casts. Other time includes travel and recovery.
 
 More: `zhelp zrun`.
 
