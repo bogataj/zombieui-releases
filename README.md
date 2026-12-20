@@ -561,17 +561,18 @@ their effects and star targets. Rank and energy readings stay private to your ch
 points. `2/3 samples` means the tracker needs one more before it can estimate. `Partial`
 means some uses may be missing. `Varies` shows the range of uses per point in recent intervals.
 
-The tracker learns from your own play which spells and skills earn each mastery.
-When a point comes, it records the ability you just used and counts later uses toward
-each mastery it earns. An estimate appears only when your recent intervals agree.
+The tracker counts known spells and skills from the first use. For other abilities,
+it learns from the points you earn. An estimate appears only when your recent intervals agree.
 Watery Breath shows casts and damage ticks separately, with estimates in casts.
 
 `zmastery` lists masteries for your current guilds and race, plus anything that earned
-a point this reboot. Sorcerers see shared masteries and those of their faction. A spell can
-use another faction's mastery, but you earn points for it only in that faction. A spell's
-own mastery belongs to the spell's faction. A level in Order or Chaos selects that faction.
-Balance needs a level in Balance and none in Order or Chaos. `zmastery all` includes
-masteries from earlier lives and other factions.
+a point this reboot. `zmastery all` includes masteries from earlier lives and other factions.
+
+Sorcerer abilities train their listed masteries when you have full levels in the ability's
+faction (Order 10, Chaos 10 or Balance 15). Bond of Fates counts toward Order from Chaos
+at Order 10. Magical Storm counts toward that same mastery only at Balance 15. Click a
+mastery to see the spells that trained it this interval. Chaos Lance and Missile Storm
+each pick two random masteries. Only a point reveals which mastery to count for those casts.
 
 Use `zmastery maxed <ability>` to stop counting a maxed mastery. `zmastery maxed` lists
 those masteries. `zmastery unmaxed <ability>` or a later point starts counting it again.
