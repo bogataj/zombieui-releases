@@ -130,7 +130,7 @@ More: `zhelp map`.
   If several doors are equally close, pick the building once. The map remembers your choice.
   If the map has no known door for that name, you stay where you are. Click a street to walk there.
 - Long walks switch to brief mode and restore verbose mode afterwards if you started in verbose.
-  `goto brief off` leaves your mode alone. Following a party leader puts the game in brief mode.
+  `goto brief off` disables this for ordinary walks. Following a party leader puts the game in brief mode.
   Your first step of your own after it switches verbose back on. `zstop` stops a walk.
 - `goto home` and `goto castle` lead to your castle. `goto <player>` leads to a player's
   castle, and `goto <guild>` to a guild once you have saved it with `goto add <guild>`.
@@ -522,12 +522,15 @@ More: `zhelp fighting` and `zhelp targets`.
 
 ## Selling, chests and training
 
-- `zsell` sells your loot at ZombieCity's shops and leaves you where it finishes; `zrun sell`
-  does the same and walks you back to your run, stopping if anything blocks the way. `zsell preview` shows what
-  would be sent first. You choose the sources (bag, disc, mule, servant), what to protect, and
+- `zsell` sells your loot at ZombieCity's shops and leaves you where it finishes. `zrun sell`
+  also walks you back to your run, stopping if anything blocks the way. Both use brief mode
+  for the whole trip, even on short walks. If you started in verbose mode, it returns when
+  the trip ends or pauses. `zsell preview` shows the plan without sending anything.
+  You choose the sources (bag, disc, mule, servant), what to protect, and
   whether to deposit at a bank or booth. When inventory is included, its loot sells first to
   make room for protected items from containers. If a transfer is too heavy, make room and
-  use `zsell retry`. `zhelp zsell` explains each option.
+  use `zsell retry`. `zsell status` shows how to continue a paused trip. A reboot, disconnect,
+  death or character change ends the trip and keeps your settings. `zhelp zsell` explains each option.
 - `zchest open`, `zchest stash` and `zchest get` handle every chest in a castle room at once.
 - At a guild trainer, `list skills` and then `train all skills` (or `study all spells`) trains
   everything to the guild's maximum.
