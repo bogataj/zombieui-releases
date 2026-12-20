@@ -568,10 +568,14 @@ Watery Breath shows casts and damage ticks separately, with estimates in casts.
 `zmastery` lists masteries for your current guilds and race, plus anything that earned
 a point this reboot. `zmastery all` includes masteries from earlier lives and other factions.
 
-Sorcerer abilities train their listed masteries when you have full levels in the ability's
-faction (Order 10, Chaos 10 or Balance 15). Bond of Fates counts toward Order from Chaos
-at Order 10. Magical Storm counts toward that same mastery only at Balance 15. Click a
-mastery to see the spells that trained it this interval. Chaos Lance and Missile Storm
+After 45 levels in Sorcerers and 5 in Balance, the object you take sets your faction.
+The prism selects Order, the globe selects Chaos and the scales select Balance.
+`zmastery` recognizes the choice when you take the object or from your `score` once
+you reach Order 1, Chaos 1 or Balance 6. Everyone starts with the same five Balance levels.
+
+Only abilities from your chosen faction count toward their listed masteries. Bond of Fates
+trains Order from Chaos in Order. Magical Storm trains that same mastery in Balance.
+Click a mastery to see the spells that trained it this interval. Chaos Lance and Missile Storm
 each pick two random masteries. Only a point reveals which mastery to count for those casts.
 
 Use `zmastery maxed <ability>` to stop counting a maxed mastery. `zmastery maxed` lists
