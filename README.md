@@ -148,10 +148,18 @@ More: `zhelp map`.
 - Long walks switch to brief mode and restore verbose mode afterwards if you started in verbose.
   `goto brief off` disables this for ordinary walks. Following a party leader puts the game in brief mode.
   Your first step of your own after it switches verbose back on. `zstop` stops a walk.
-- `goto home` and `goto castle` lead to your castle. `goto <player>` leads to a player's
-  castle, and `goto <guild>` to a guild once you have saved it with `goto add <guild>`.
+- `goto home` and `goto castle` lead to your castle. `goto <player>` leads to a player's castle.
+- `goto guilds` lists main guilds, common subguilds and subguilds for your current race.
+  You can still use any saved name directly. Choose a main guild or type
+  `goto guilds cleric` to see its specializations. Click a saved destination to walk there,
+  or use its full name, such as `goto Order of Light`. Use `goto info Order of Light` to
+  preview the route. An **Approach** stops short of the hall and shows how to continue.
+- Save a hall or entrance on your own map with `goto add Masters of Melee`.
+  Both `goto Masters of Melee` and `goto melee` use that place. If you reach a hall
+  beyond a saved approach, use `goto add` with its name again to update the destination.
 - `goto rides` lists the transport shops you have used. Routes take a ride when walking is far
-  longer or impossible.
+  longer or impossible. A random ride continues from the actual landing. At Mariner's Grief
+  one landing needs a water crossing even if the others have a dry route.
 - `sgoto <npc>` follows your spyglass's directions to an NPC.
 - `zwalk 3n2e` walks a path of your own while mapping. Use positive counts for directions,
   up to 10,000 steps per written path.
