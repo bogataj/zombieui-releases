@@ -160,6 +160,8 @@ air (your flight or form running out) stops a walk, and the map finds you by the
 
 - A way only the air or the sea has (Xytherix's island, west at high above its cliff) is learned
   the first time you take it, and `goto` and runs use it while you can fly or breathe there.
+- A route can include a ride or castle shortcut before or after a learned crossing.
+  If the ride lands somewhere random, the walk continues from your confirmed landing square.
 - Without water walking or flight, routes keep out of the water, the shallowest too: it is all
   swimming, which tires you until you sink.
 - With water walking up (or a race that goes over water), routes cross water on foot. With
@@ -558,6 +560,8 @@ history only. Hover over a blue name for the full reading. Click it or type
 
 `zmastery ranks` opens a guild directory. Click a guild or type `zmastery ranks bard` for
 its titles and how to check your own. The lists include guilds you have never played.
+Read numbered titles down each column, then across. The list uses up to four columns
+and shows your recorded ranks in gold.
 For example, look at your character for Bard, use `dkinfo` for Death Knight or read
 `path info` and `path progress` for Ranger. The latest readings appear in `zmastery`.
 Monk belt colours are a reference list.
