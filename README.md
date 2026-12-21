@@ -673,8 +673,9 @@ Only intervals after that reset count toward estimates.
   when you need it. The arrows on the bar show more hidden blocks.
   `zui layout undo` and `zui layout redo` work across mouse and command changes, up to ten
   steps, even after you click **done**.
-- `zui chat` lists the feeds and channels. Use `zui chat sales Trade` to give sales its own
-  tab, or `zui chat scrollbar on` to show scrollbars. From the third time a player repeats a
+- `zui chat` lists the feeds and channels. Tells and speech from recognized NPCs stay in
+  the main window only. Use `zui chat sales Trade` to give sales its own tab, or
+  `zui chat scrollbar on` to show scrollbars. From the third time a player repeats a
   party message, it stays in the main window only. Use `zui chat repeats` to keep a particular
   message on the tabs or `zui chat repeats off` to show all repeats there.
 
