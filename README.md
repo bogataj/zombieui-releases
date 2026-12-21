@@ -259,6 +259,10 @@ stop from wherever you are, but walking on and fighting stay with you.
   `zrun chain off` leaves the current run loaded and restores its usual ending.
 - To grow a run, load it and type `zrun extend`. Then play on as when recording: **numpad /**
   makes the room you're in a stop, and what you kill is added to it. `zrun extend off` ends it.
+- At the current stop, `zrun kill orc` includes every orc here and refreshes the target right away.
+  Use `zrun kill orc 2` for two kills or `zrun kill orc 0` to remove a target.
+  On a run made from a search, each distinct orc listed here gets its own entry. If several
+  kinds are here, use the full name from the room before the count.
 - Change a stop from anywhere by its number: `zrun 14 note rest here`, `zrun 14 kill orc 2`.
   `zrun del stop 4` removes stop 4. `zrun del file orcs` deletes the entire saved run named `orcs`.
   `zrun add bank after 3` adds a stop at a place, room number or outworld square.
@@ -430,6 +434,11 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   The PARTY card shows the resulting wards, such as `GFIRE` and `LPHYS`. A leading `~`
   means the landing is inferred. A member's buff report or an aura scan can confirm it.
   Check `zbuffs` for individual gaps and the next cast.
+  To give the tank a different pair, add `zload buff gphys tank` and `zload buff lfire tank`
+  to the same loadout. With the tank here, `rb` gives them `GPHYS` and `LFIRE` before
+  either sphere, even if you saved the spheres first. The rest of the party can then
+  get `GFIRE` and `LPHYS`. An unconfirmed tank cast keeps the spheres waiting.
+  Use `zload tank <name>` to choose a tank or `zload tank none` to follow the party leader.
 - **Bard songs and visualizations.** Try `zload song apollo's adagio`, `zload visu quick chant`
   and `zload visu tonal control` in the same loadout. You can also pick songs and current
   visualizations in `zload build`. Press `rb` or **numpad .** once per missing song, visu or
@@ -468,7 +477,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Kill target** — `zt` shows your current target and where it came from. `zhelp zt` lists the
   commands. Use `zt guard 2` to select the second guard by hand, `@t` to use that target in a
   command or shortcut, and `kt` to attack it.
-  With `zt on`, the target comes from the room's monsters. A party member's call such as
+  With `zt on`, the target comes from the room's monsters. At a stop on a run made from a
+  search, the target can stay blank when no planned monster is left. A party member's call such as
   "TARGET: { guard 2 }" takes priority until you move, the monster leaves or the caller leaves
   the party. If different monsters match, a call needs a number. Use `zt party off` to ignore calls.
   Use `zt party call` to share your selected monster in party chat. Any member can make a call.
@@ -632,7 +642,9 @@ More: `zhelp fighting` and `zhelp targets`.
   make room for protected items from containers. If a transfer is too heavy, make room and
   use `zsell retry`. `zsell status` shows how to continue a paused trip. A reboot, disconnect,
   death or character change ends the trip and keeps your settings. `zhelp zsell` explains each option.
-- `zchest open`, `zchest stash` and `zchest get` handle every chest in a castle room at once.
+- `zchest open`, `zchest stash` and `zchest get` work on the chests in a castle room.
+  If there are more than 20, choose by label or number, or add `all` to include them all.
+  A request waits for earlier commands to finish or expire. Use `zchest stop` to cancel it.
 - At a guild trainer, `list skills` and then `train all skills` (or `study all spells`) trains
   everything to the guild's maximum.
 
