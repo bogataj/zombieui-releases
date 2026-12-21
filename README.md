@@ -222,6 +222,17 @@ stop from wherever you are, but walking on and fighting stay with you.
   Stop XP excludes optional targets. `?` means unknown XP and `+?` marks a partial sum.
   `~` marks XP gained when base XP is unknown. A target without a fixed count contributes
   one kill to the minimum shown with `≥`.
+- **Change the kill order** by clicking a stop's targets in `zrun info`, then clicking **↑** or
+  **↓** beside an NPC. `zrun 3 order` opens the numbered list for stop 3 from anywhere.
+  - `zrun 3 first healer`, `zrun 3 last captain` and `zrun 3 before mage captain` move one target.
+  - `zrun 3 order healer mage captain` sets the whole order. Include each target once, even
+    optional ones. Use commas between multiword names. If several NPCs share a word, use
+    the displayed row numbers, for example `zrun 3 order 2 3 1`.
+  - Omit the stop number for the current stop or the last stop recorded. Changes to a
+    recording stay in the draft until `zrun save`. A loaded run saves each move and keeps
+    kills with the right NPC. `zrun undo` reverses the last saved change.
+  - The run picks the first required target still standing. You can still choose another
+    target. Use `zt party off` if party calls would interfere with the order.
 - `zrun return` walks back to your current stop after a detour or resurrection and keeps your progress there.
   A `goto` back to that stop also keeps your progress if you pass through the next stop on the way.
 - `zrun info <run>` sums a run up before you take it: its areas, how many moves a round takes,
@@ -355,10 +366,21 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Chains:** the game's own `chain` command is followed. When the game starts the next spell or
   skill of your chain, the status bar names that one, and **\*** doesn't send an opener your chain
   already started. `zui setup` turns on `set nomore on` so your chain list can be read whole.
+- **Party targets.** You can attack, heal and protect with the same loadout. Use `zparty status`
+  for the last readings in marching order, including missing HP, SP and how old the numbers are.
+  Use `ps` to refresh them. `hl tank` sends your saved heal to the tank and `hl 2` to the
+  player in position two. Commands and shortcuts also take `@tank` and `@p2`, for example
+  `cast aura detection at @tank` or `iw @p2`. A number follows the position as the order changes.
+  The tank target follows the leader. `zload tank <name>` picks one target for your commands
+  and buffs without changing who leads. `zload tank none` restores the leader.
+- **Party heals.** Use `gph` for Greater party heal or `lph` for Lesser party heal when you
+  know them. You can keep a direct heal on `hl` and use both shortcuts. If you save a party
+  heal on `hl`, use it without a name.
 - **Healing chains.** A targeted heal sets a game chain to repeat the same spell or skill at the
   same recipient. This works with `hl`, heal shortcuts, and direct commands such as
   `cast major heal at me` or `use attend wounds at ally`. Spells keep their `try` speed.
   Repeating a heal reuses its confirmed chain. Changing the recipient or speed replaces it.
+  The chain keeps the player's name. Use `hl tank` again after a handover to change recipients.
   Targetless heals and one-off cures are skipped. Use `chain list` to see your chains
   or `chain remove <ability>` to remove one.
 - **Spells and skills that go on:** cryokinesis, molecular agitation, Watery breath and Black
@@ -368,14 +390,24 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   or while Watery breath or Black death holds your spells (the game refuses them; a skill goes on).
   Watery breath credits your kill when the target dies immediately after your opening cast or a
   later "You smirk" message.
-- **Necromancers** can check their undead, dark servant and spirit with `zminions` or on the
-  PARTY card. It shows health, chains, opponents and a red “surgery” when needed.
-  `cast cure undead at @m` targets the first available minion here. If a follower shows
-  “not here”, use `look` to check the room. “Shared name” means the same word could target
-  someone else. `@m`, rebuffs and surgery skip that follower. `zload buff unholy courage at minions`
-  keeps a buff on your minions. `zload minions on` includes your servant and golem in your opening.
-  Each press of **ctrl+numpad \*** (`zcorpse`) tries bone armour first, then surgery, then
-  feeding your spirit, then the corpse action for your current role.
+- **Necromancers** can see health, chains and opponents on the PARTY card. Use `zminions details`
+  for roster numbers, buffs, spirit size and the latest `scom info`, `scom stats` and `scom eq` readings.
+  - `cast cure undead at @hurt` picks the worst recent injury. `@m` picks the first available
+    follower. `@m2`, `@frank`, `@undead`, `@golem` and `@servant` narrow the choice. Shared names
+    and missing followers are skipped. Use `look` to confirm who arrived.
+  - `zload buff chain at minions` lets `rb` restore a missing chain. Use the same form for
+    unholy courage, strength or power. Strength and power share a slot on ordinary undead.
+  - `zminions ready` checks the group before a trip. `zload minions guard on` makes walks
+    take one step at a time and stop for missing followers, broken chains or follow turned off.
+    Tied followers stay behind. The guard starts off.
+  - `zload minions on` opens with your servant and one ordinary undead. Choose individual
+    orders with `zload minions spirit golem` or send one horde order with `zload minions horde`.
+    `zload minions off` leaves those orders to you. See `zhelp zminions`.
+  - Each press of **ctrl+numpad \*** (`zcorpse`) tries bone armour, surgery, feeding your spirit,
+    then the current role's loot action. `zload corpse surgery spirit reserve` puts surgery first
+    and keeps bodies out of the loot plan. `zload corpse default` restores the usual order.
+    Use `zcorpse status` to check the next action and observed crafting progress. `zhelp zcorpse`
+    covers splitting, preservation, enchanting, raising a servant and assembling a Frankenstein.
 - **Ogre mages with parallel process:** a spell and a skill going on at once each get a chip, and
   each chip goes when its own ability ends. With `zload dual on`, **\*** sends whichever of the two isn't going.
 - **Buffs on your party:** `zload buff iron will at tank` (or `at party`) keeps a buff up on
@@ -388,16 +420,42 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   With `zsay dropped`, ZombieUI includes the elapsed time for timed buffs it saw land and expire,
   plus the stack count after a partial drop. Dispels and upkeep effects still report the drop alone.
   Tags from `zfx tags` and shortcuts from `zshort` work here, for example `zload buff gphys tank`
-  and `zload buff sop x2 tank`.
+  and `zload buff sop x2 tank`. Ward of steel accepts `GPHYS` or `GRAP`. Ward of stone accepts
+  `LPHYS` or `LRAP`. Capitalization doesn't matter. The standalone `grap` shortcut still uses Grapple.
+- **Abjurer spheres.** Try `zload buff gsphere at fire` and `zload buff lsphere at physical`
+  or choose damage types in `zload build`. Each press of `rb` casts one due spell. One sphere
+  can cover you and the party members in your room. Greater and lesser protections can
+  coexist against different damage types. Choose acid, asphyxiation, cold, electric, fire,
+  magical, physical, poison or psionic.
+  The PARTY card shows the resulting wards, such as `GFIRE` and `LPHYS`. A leading `~`
+  means the landing is inferred. A member's buff report or an aura scan can confirm it.
+  Check `zbuffs` for individual gaps and the next cast.
+- **Bard songs and visualizations.** Try `zload song apollo's adagio`, `zload visu quick chant`
+  and `zload visu tonal control` in the same loadout. You can also pick songs and current
+  visualizations in `zload build`. Press `rb` or **numpad .** once per missing song, visu or
+  ordinary buff. Add `first` or `last` to set priority. While one healing song plays,
+  `rb` skips the other healing songs. A full instrument pauses songs for up to 20 seconds
+  while other buffs remain available.
+  The BUFFS card shows **singing** for your own songs and elapsed minutes when the start
+  is known. **Heard · due** means you hear the effect but still need to sing it yourself.
+  Type `ispells` after reconnecting or switching instruments to refresh the list.
+  Use `zload songs` to compare what's playing with your numbered choices.
+  `zload unbuff visu quick chant` stops tracking just that visu and leaves it playing.
 - **Sorcerer transformation:** `zload buff transformation bird` keeps you in that form: when it
   ends, or while you are in another form, **rb** casts `transformation at bird` again. A bird
   form also counts as flight when routes plan through the air.
-- **Aura detection:** its list of effects is shown again below it, grouped like the BUFFS card
-  (greater protection, stun protection, lesser protection, armour...) and by tag ("SOP x2"). Cast
-  at a party member or your minion, it also updates the buffs shown for them. A stack whose
-  landing you saw keeps its timer and gets at least 90 seconds from the scan. A stack known only
-  from a scan or report gets an estimated 10 minutes from the latest reading. In a party the list
-  is said with `think` (`zsay aura party here` keeps it to you).
+- **Aura detection.** A scan updates your own buffs or those of the party member or minion
+  you scanned. The summary groups effects by tag and shows stacks such as `SOP x2`.
+  On others, a witnessed landing keeps its timer with at least 90 seconds from the scan.
+  Stacks known only from a scan or report get an estimated 10 minutes. A self-scan keeps
+  known timers and shows newly found buffs as up until the next `buffs` reading.
+  Only the caster sees the full result. ZombieUI reads a party member's `Aura on ...`
+  summary in a thought or party chat. In a party your scans of others use `think` by
+  default. Use `zsay aura party party` for party chat or `zsay aura party here` to keep them private.
+- **Remove invulnerabilities.** A confirmed removal puts the affected wards back on the
+  rebuff list. If the flash leaves two possible wards, both show `?` and are eligible for
+  `rb`. To check before casting, scan the player with `ad <name>` or have them use
+  `buffs report party`. A failed removal leaves coverage unchanged.
 - **Spell and skill shortcuts** — Try `iw` for iron will or `psc goblin` for psychic crush at
   the goblin. `zshort` groups active shortcuts by `cast` and `use`. Click a name for details.
   **Search** finds words and abilities, including inactive shortcuts. Try `zshort all shield`.
@@ -413,6 +471,10 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   With `zt on`, the target comes from the room's monsters. A party member's call such as
   "TARGET: { guard 2 }" takes priority until you move, the monster leaves or the caller leaves
   the party. If different monsters match, a call needs a number. Use `zt party off` to ignore calls.
+  Use `zt party call` to share your selected monster in party chat. Any member can make a call.
+  When you see a party member land a vulnerability, the status bar shows an estimated
+  countdown. Hover for the caster and monster. The attack key skips the same vulnerability
+  while the timer runs if the monster can be identified unambiguously.
   `zt on` skips `servant` and numbered forms like `servant 2` while a
   necromancer's Dark servant is in the room. This applies to party calls and run targets too.
   A monster listed only by its looks learns its name when it dies in a fight, and a
@@ -643,6 +705,8 @@ Only intervals after that reset count toward estimates.
   After training or a reinc, use `zchar refresh` to read
   the lists again. If a list is cut short, the last complete list stays in place.
 - **PARTY** follows joins, leaves and leaders as they happen, with each member's hp and sp.
+  `T` marks the game tank, `!` means follow is off and `x` means link-dead. `STUN` marks
+  a witnessed stun. `away` means the last room listing places that player out of reach.
 - **BUFFS** groups your buffs and timers by type, a row each with its state on the right.
   Missing buffs from your loadout are listed first in red as down, and a line says when you
   have no greater or stun protection at all.
