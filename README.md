@@ -388,7 +388,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   routes count flight until you change back with `transform vampire`.
   While your cloud from `beckon darkness at 10` lasts, `rb` skips ordinary Darkness.
   `focus on darkness` boosts the cloud. Moving can break focus, and `break focus`
-  ends it without dismissing the cloud. See `zhelp vampire`.
+  ends it without dismissing the cloud. `zvampire` shows pending cloud commands
+  and the last confirmed reply separately. After `bite guard`, the combat display
+  waits for a matching opponent in the same room. See `zhelp vampire`.
 - **Samurai.** `zsamurai sync` reads the glove with `shelp`. The **BUFFS** card shows life
   and spell points in the Warglove heading. Each art has its own row. A dim bar
   shows Kenjutsu recovery. A `~` marks an estimate.
