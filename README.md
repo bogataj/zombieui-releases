@@ -594,10 +594,14 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   each (`znpc king 2` picks the second); click one for its record.
 - **Most resisted** is a ranking. `znpc find most asph` finds monsters that resist asphyxiation
   most. `znpc find immune asph` requires an explicit "immune" or "invulnerable" reading or your
-  own confirmation. Those are KYA's words. If another reading shows susceptibility, the card
+  own confirmation. If another reading shows susceptibility, the card
   shows both readings and marks the type **varies**. The room listing drops that immunity.
   A `?` marks a guessed target or a least resisted type with one reading or a tie. A tie shows
   both types and counts toward neither in run totals.
+- **Assess Weakness** adds each explicit range, such as "barely susceptible to electric", to
+  the same monster record as Know Your Audience (KYA). Its "least resistant" list can include
+  types with different resistances, so it leaves KYA rankings and cast counts alone. Both
+  spells skip resistance readings when ZombieUI sees a temporary penalty on the monster.
 - Click **[edit]** on a record or type `znpc lexis edit`. A link fills the input line for that
   exact monster. Press Enter to apply it. Corrections marked **Yours** or `*` stay in this
   profile across reloads. New readings still accumulate. NPC shares leave your corrections
@@ -610,8 +614,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Clear** forgets learned data and keeps corrections. `znpc lexis clear resists asph immune`
   removes just that band. Leave off `immune` for all asphyxiation bands or use
   `znpc lexis clear resists` for all bands. Rankings are separate. `clear most asph` removes
-  that type's tally, `clear least` forgets the least rankings and `clear kya` clears the
-  readings together. The editor lists other fields you can clear, including `xp`, `fight`,
+  that type's tally, `clear least` forgets the least rankings and `clear kya` clears all KYA
+  readings and the shared ranges from both spells. Other fields you can clear include `xp`, `fight`,
   `gold` (corpse), `money` (carried), `consider`, `abilities` and `damage`.
 - **Start with `zhelp znpc filters`** for the filter list and examples. Try `znpc no undead exp 1m-2m`
   for monsters worth 1M to 2M XP, excluding marked undead. `no` and `not` mean the same thing.
