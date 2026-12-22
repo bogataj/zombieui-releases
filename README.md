@@ -178,11 +178,13 @@ air (your flight or form running out) stops a walk, and the map finds you by the
   the first time you take it, and `goto` and runs use it while you can fly or breathe there.
 - A route can include a ride or castle shortcut before or after a learned crossing.
   If the ride lands somewhere random, the walk continues from your confirmed landing square.
-- Without water walking or flight, routes keep out of the water, the shallowest too: it is all
-  swimming, which tires you until you sink.
-- With water walking up (or a race that goes over water), routes cross water on foot. With
-  flight (a race that flies, vampire bat form, worn mechanical wings, or a spell with time left), routes over the
-  outworld fly when that is shorter than walking, over water too.
+- Without a way to stay above the water, routes avoid even the shallows.
+  Use `goto <place> w` or `zrun water on` only if you are willing to swim.
+  Swimming tires you until you sink.
+- Water walking and Magical walking let you cross water at the surface. Flight, a flying
+  race, vampire bat form, sorcerer bird form and worn mechanical wings let you cross
+  the same way without taking off. They also let you use routes through the sky.
+  Levitation lets you hover but cannot carry you across the sky.
 - If the rest of a way needs flight or breathing you don't have now, the walk goes as far as it
   can and stops. It says what is missing and offers a link to use a known spell or take bat form.
 
@@ -385,7 +387,7 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   In a suggested loadout, `rb` skips the spell until you choose. Shortcuts need a power too.
 - **Vampire.** `zvampire` shows your form, training, cloud, focus and last bite.
   Use `score` to check your form and `vmastery` to read training. After `transform bat`,
-  routes count flight until you change back with `transform vampire`.
+  routes count both surface crossings and flight until you change back with `transform vampire`.
   While your cloud from `beckon darkness at 10` lasts, `rb` skips ordinary Darkness.
   `focus on darkness` boosts the cloud. Moving can break focus, and `break focus`
   ends it without dismissing the cloud. `zvampire` shows pending cloud commands
@@ -400,8 +402,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   Each press of `zsamurai refresh` tries one ready art, checking `sspirit`, `skenjutsu`
   and `smwalk` in that order. To include them in `rb`, use `zload buff sspirit`,
   `zload buff skenjutsu` and `zload buff smwalk`. Charging stays on `scharge`.
-  Water walking from `smwalk` lasts as long as Magical walking. Follow the glove timer
-  for crossings. Repeated Water walking bars in the game count as one effect.
+  Water walking from `smwalk` lasts as long as Magical walking. If you rely on it to
+  cross water, follow the glove timer. Repeated Water walking bars in the game count as one effect.
   In a Lua key, `zui.loadout.rebuffExcept({sspirit=true})` skips Spirit for one
   press and tries the next eligible buff in the usual order. The next `rb` uses
   your full loadout again.
@@ -487,7 +489,7 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   `zload unbuff visu quick chant` stops tracking just that visu and leaves it playing.
 - **Sorcerer transformation:** `zload buff transformation bird` keeps you in that form: when it
   ends, or while you are in another form, **rb** casts `transformation at bird` again. A bird
-  form also counts as flight when routes plan through the air.
+  form also lets routes cross water at the surface and fly through the air.
 - **Aura detection.** A scan updates your own buffs or those of the party member or minion
   you scanned. The summary groups effects by tag and shows stacks such as `SOP x2`.
   On others, a witnessed landing keeps its timer with at least 90 seconds from the scan.
