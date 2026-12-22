@@ -181,10 +181,10 @@ air (your flight or form running out) stops a walk, and the map finds you by the
 - Without water walking or flight, routes keep out of the water, the shallowest too: it is all
   swimming, which tires you until you sink.
 - With water walking up (or a race that goes over water), routes cross water on foot. With
-  flight (a race that flies, worn mechanical wings, or a spell with time left), routes over the
+  flight (a race that flies, vampire bat form, worn mechanical wings, or a spell with time left), routes over the
   outworld fly when that is shorter than walking, over water too.
 - If the rest of a way needs flight or breathing you don't have now, the walk goes as far as it
-  can and stops. It says what is missing, with a link to cast the spell if you know it.
+  can and stops. It says what is missing and offers a link to use a known spell or take bat form.
 
 ## Runs
 
@@ -372,7 +372,7 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   already started. `zui setup` turns on `set nomore on` so your chain list can be read whole.
 - **Party targets.** You can attack, heal and protect with the same loadout. Use `zparty status`
   for the last readings in marching order, including missing HP, SP and how old the numbers are.
-  Use `ps` to refresh them. `hl tank` sends your saved heal to the tank and `hl 2` to the
+  Use `ps` to refresh them. For a targeted heal, `hl tank` sends it to the tank and `hl 2` to the
   player in position two. Commands and shortcuts also take `@tank` and `@p2`, for example
   `cast aura detection at @tank` or `iw @p2`. A number follows the position as the order changes.
   The tank target follows the leader. `zload tank <name>` picks one target for your commands
@@ -380,12 +380,45 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Party heals.** Use `gph` for Greater party heal or `lph` for Lesser party heal when you
   know them. You can keep a direct heal on `hl` and use both shortcuts. If you save a party
   heal on `hl`, use it without a name.
+- **Light and Darkness.** Choose a whole number from 1 to 10 in `zload build` or use
+  `zload buff darkness 10` and `zload buff light at 5`. Each spell keeps its own power.
+  In a suggested loadout, `rb` skips the spell until you choose. Shortcuts need a power too.
+- **Vampire.** `zvampire` shows your form, training, cloud, focus and last bite.
+  Use `score` to check your form and `vmastery` to read training. After `transform bat`,
+  routes count flight until you change back with `transform vampire`.
+  While your cloud from `beckon darkness at 10` lasts, `rb` skips ordinary Darkness.
+  `focus on darkness` boosts the cloud. Moving can break focus, and `break focus`
+  ends it without dismissing the cloud. See `zhelp vampire`.
+- **Samurai.** `zsamurai sync` reads the glove with `shelp`. The **BUFFS** card shows life
+  and spell points in the Warglove heading. Each art has its own row. A dim bar
+  shows Kenjutsu recovery. A `~` marks an estimate.
+  `zsamurai` shows costs and shuriken availability. `zsamurai weapons` requests `daimyo`.
+  Use `eq` to check wielding and `zsamurai detail` for both weapons, their enchantments
+  and the last results of Kiru, Throw, charging and the glove arts.
+  Each press of `zsamurai refresh` tries one ready art, checking `sspirit`, `skenjutsu`
+  and `smwalk` in that order. To include them in `rb`, use `zload buff sspirit`,
+  `zload buff skenjutsu` and `zload buff smwalk`. Charging stays on `scharge`.
+  Water walking from `smwalk` lasts as long as Magical walking. Follow the glove timer
+  for crossings. Repeated Water walking bars in the game count as one effect.
+  In a Lua key, `zui.loadout.rebuffExcept({sspirit=true})` skips Spirit for one
+  press and tries the next eligible buff in the usual order. The next `rb` uses
+  your full loadout again.
+  See `zhelp samurai` for costs and examples.
+- **Shuriken.** `count shuriken` counts loose stars, including kept ones. `count all shuriken`
+  includes containers. Use `count acid shuriken` for one coating or `count shuriken in bag`
+  for one bag. `zsamurai ammo` shows these readings and the last type thrown. Throw can
+  still draw from a belt or pack when you have zero loose stars. If it finds none,
+  `zloot shuriken get` retrieves stars from your current loot container.
+- **Shizen.** With your blade wielded, `shi` heals you for 150 of your own SP by default.
+  `zload heal shizen 120` saves 120 SP for `shi`, `hl` and **ctrl+numpad .** in this loadout.
+  Use `shi 80` or `hl 80` to spend 80 SP once. With Shizen, a number always means SP.
+  `zload heal shizen` restores the 150 SP default. Extra SP above 150 give less healing per point.
 - **Healing chains.** A targeted heal sets a game chain to repeat the same spell or skill at the
   same recipient. This works with `hl`, heal shortcuts, and direct commands such as
   `cast major heal at me` or `use attend wounds at ally`. Spells keep their `try` speed.
   Repeating a heal reuses its confirmed chain. Changing the recipient or speed replaces it.
   The chain keeps the player's name. Use `hl tank` again after a handover to change recipients.
-  Targetless heals and one-off cures are skipped. Use `chain list` to see your chains
+  Shizen, targetless heals and one-off cures skip the chain. Use `chain list` to see your chains
   or `chain remove <ability>` to remove one.
 - **Spells and skills that go on:** cryokinesis, molecular agitation, Watery breath and Black
   death show while they run (in a fight in the target's place), kiru and hurl axes until their
@@ -494,13 +527,19 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Loot:** `zloot on` puts loot away and deals with corpses when your current combat target dies,
   even when a teammate finishes it
   (`zloot into bag`, `zloot corpse tin`, or `zloot corpse tineat` to eat the can too).
+  Samurai can use `zloot corpse sdrain` to drain life force. This also sets the corpse action
+  for `zcorpse` (**ctrl+numpad \***), even with `zloot off`.
   One-hit kills can qualify through a recognized finishing attack or a personal XP award.
   Settings without a role are shared defaults. Use `zloot solo corpse tineat` for a party of one
   and `zloot tank corpse none` to skip the built-in corpse action when you lead others. Use `zloot member on` to
   enable your settings when someone else leads. `zhelp zloot` shows how to set destinations and
   commands for each role.
   When a target dissolves into ectoplasm, `zloot into bag` picks up items from the ground into your bag.
-  Your party's arrows go back to them before the loot is stowed. Each batch shows one final
+  Your party's arrows go back to them before the loot is stowed. If you know Throw or a shuriken skill,
+  recovering shuriken from a corpse also runs `keep all shuriken` before putting loot away.
+  Use `zloot shuriken off` to stow them too or `zloot shuriken on` to keep them.
+  `zloot shuriken get` retrieves and keeps all shuriken already in your loot container.
+  Each batch shows one final
   prompt. Leaving the room or changing the active loot settings cancels pending actions.
   Type `zloot` to see why the last eligible kill was skipped.
 - `zwarn on` highlights the start of an enemy spell or skill in the combat log and shows
@@ -508,9 +547,13 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   before your first hit if you open with an attack or an enemy announces it is attacking you again. Fleeting Auguries
   can reveal the name. Use `zwarn off` to turn warnings off or `zhelp zwarn` to see your
   settings and examples for nearby monsters, muted abilities and custom phrases.
+- **Spellblade.** When Fleeting Auguries names a combat skill or spell, the monster's
+  `znpc` record learns it even with warnings off. A matching hit or chant adds timing
+  to the same use. For example, check `znpc cityguard` after sensing Bladed fury.
 - **Tur Loc.** `zturloc` shows Loc Ecsuram, Magus, recovery times and how often your
   stances have worked. `zdef` tries one defence, preferring Absence and using only Reaction
-  for an incoming area spell. While either defence is active, `zdef` shows how long it
+  for an incoming area spell. Area skills such as Whirlwind slash still allow Absence.
+  While either defence is active, `zdef` shows how long it
   can last. See `zturloc details` for timing and `zhelp zturloc` for commands.
 - **Party settings.** `zparty` shows your role, the settings confirmed by the game and your
   choices for playing alone, leading or joining a party. Use `zhelp zparty` for examples.
@@ -656,6 +699,13 @@ More: `zhelp selling` and `zhelp chests`.
 this reboot. **Progress** counts uses since the last point, or awards for a mastery with
 history only. Hover over a blue name for the full reading. Click it or type
 `zmastery progress daggers of ice` to see the counts, training abilities and recent history.
+
+For Samurai, `zmastery samurai` shows what trains all eleven arts, your last `shelp`
+percentages and points gained this reboot. Click an art or use `zmastery progress inner spirit`
+to see paid attempts and Kiru strikes with Spirit active. Warrior Spirit opens the same history.
+Kenjutsu counts strikes that get through. **Chance** marks hidden training rolls. For example,
+Improve enchants counts attack rounds with an enchanted blade wielded. Use `eq` and `daimyo`
+to check that reading. Unnamed gains stay under Samurai Arts.
 
 `zmastery ranks` opens a guild directory. Click a guild or type `zmastery ranks bard` for
 its titles and how to check your own. The lists include guilds you have never played.
