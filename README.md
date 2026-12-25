@@ -25,6 +25,10 @@ the keyboard (see `help botting` in the game).
    the game gives yours back). It also removes Mudlet's own generic mapper and base UI, since
    ZombieUI replaces them.
 
+The monster health gauge reads the scan numbered `1` for your target. Setup checks
+`autoscan` and turns the numbers on if needed. If you ran an earlier setup, check
+`autoscan` and type `autoscan numbers` only if you see `Show numbers: no`.
+
 ### Updating
 
 ZombieUI checks once a day for a new version and tells you when you log in.
@@ -203,11 +207,14 @@ stop from wherever you are, but walking on and fighting stay with you.
   saves the result as a new run. Check it with `zrun info ghosts` and load it with
   `zrun load ghosts`. You can also give the filters directly with
   `zrun fromnpc ghosts area here is undead align evil has target`.
-- Each matching mapped room or grid square becomes one stop, in search order. Targets count
-  however many are there when you arrive. Another NPC with the same target word and a
-  different room listing stays outside the search. Without a recorded target word the run uses the last
-  word of the name. Saving leaves your current run in place and never overwrites a file.
-  After loading, try `zrun optimize` to check for a shorter route.
+- Each matching mapped room or grid square becomes one stop. For example, try `znpc 50k-200k`
+  and then `zrun fromnpc hunt`. Both preview and save use the same route search as
+  `zrun optimize`. The first stop stays first. ZombieUI tries nearby stops together and
+  reports the move count for the best order it found. Large searches can take a while.
+  Saving leaves your current run in place and never overwrites a file.
+- Targets count however many are there when you arrive. Another NPC with the same target
+  word and a different room listing stays outside the search. Without a recorded target
+  word the run uses the last word of the name.
 - To make both versions from the same search, use `zrun fromnpc all ghosts` for every match
   and `zrun fromnpc unfam shades` for **one kill per distinct NPC in each area**.
   `zrun fromnpc unfam` previews the shorter list. You can also give the filters directly,
@@ -270,9 +277,10 @@ stop from wherever you are, but walking on and fighting stay with you.
   `zrun add bank after 3` adds a stop at a place, room number or outworld square.
 - `zrun name`, `zrun notes`, `zrun copy <new>` (a variant to change) and `zrun rename <new>`.
   `zrun undo` takes back the last change (this session).
-- `zrun optimize` prefers stop orders that encounter fewer known blocking guards, then fewer
-  moves. Put a guard on the required kill list at its room to clear the way later in the round.
-  `zrun optimize apply` takes the suggested order.
+- `zrun optimize` prefers fewer gaps in the route, then fewer known blocking guards, then
+  fewer moves, including the trip to the chosen end. Gaps and random rides make the count
+  an estimate. Put a guard on the required kill list at its room to clear the way later
+  in the round. `zrun optimize apply` takes the suggested order for the loaded run.
 - Arriving at a stop says what its monsters do (stuns, summons...). On the way to a stop you
   cleared not long ago, you're told when, and how long its monsters took to come back before.
 - After a few rounds, `zrun info` names the stops that give the least exp for their time.
