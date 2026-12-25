@@ -113,6 +113,8 @@ button shows the city's own plan with you on it.
   Local offsets last for the visit and can't be used for routes.
 - **Rooms that change:** some areas, like ZombieCity's graveyard, describe a room differently
   on every visit. They are mapped by position. `zmap vary on` marks another such area.
+- If a bridge or gate opens or closes, type `look` to refresh the exits. The map keeps
+  the saved connection while the exit is hidden.
 - **Hidden exits:** a way out a room doesn't list is mapped when you type it with a movement
   word (`enter cave`, `climb tree`, `squeeze through`). For commands such as `press opal`,
   use `zmap via press opal` the first time. It sends the command and links where it leads.
