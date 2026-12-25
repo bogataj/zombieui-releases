@@ -104,7 +104,13 @@ button shows the city's own plan with you on it.
   laid out on the game's own city map, which the map panel shows while you are on a street.
 - **Terrain grids:** areas that show a terrain window around you (ZombieCity's booths as `booth X Y`, the Castle Area,
   Corn Fields, Savannah, Darkwater, Dwarf Valley, Eldoria and more) are drawn as a grid, and
-  `goto savannah 5 3` walks to a square.
+  `goto savannah 5 3` walks to a square. When following a party, type `look` to check your
+  position against the terrain. If several squares look alike, the map waits for more clues.
+- **Local map** shows your trail in an uncharted field or after following between unknown rooms.
+  The first position is `0, 0`. The numbers increase east and south. `*` marks you and `?`
+  marks a step where you haven't seen the terrain. After a step without a direction, type
+  `look` to line up the terrain again. If it can't be matched, a fresh trail starts there.
+  Local offsets last for the visit and can't be used for routes.
 - **Rooms that change:** some areas, like ZombieCity's graveyard, describe a room differently
   on every visit. They are mapped by position. `zmap vary on` marks another such area.
 - **Hidden exits:** a way out a room doesn't list is mapped when you type it with a movement
@@ -135,7 +141,7 @@ More: `zhelp map`.
   known, click **exit** in the map header to leave the area.
 - `zmap find <text>` lists rooms by name. `zgo <name>` walks to a single match.
   If several rooms match, click one or use its number, for example `zgo #42`.
-- **Click the outworld map** (or a booth, Castle Area or field grid) in the panel: a left click
+- **Click the outworld map** (or a booth, Castle Area or charted field grid) in the panel. A left click
   walks to that square, a right click tells what is known of it, with a link to walk. A click
   on a city walks into it: ZombieCity to Central Square, other cities through their nearest gate.
   On a city plan, click a name such as Bank, Tinker or Adv.Guild to walk into the building.
