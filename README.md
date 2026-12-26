@@ -233,6 +233,8 @@ stop from wherever you are, but walking on and fighting stay with you.
   then the latest sighting, break ties. Once the planned kills are done, the run leaves any
   remaining copies alone.
 - `zrun info` marks your current stop and lists the targets and XP at each stop.
+  The RUN card marks a target word shared with a follower. The monster stays on
+  the stop, but the run leaves that word out of `@t`. Use `look` after the follower leaves.
   Click a stop to walk there or a target for NPC details. If several NPCs share a
   target word, click a name in the list to see its record. **[x]** puts the removal
   command in your input line for confirmation. `zrun go 3` or `zrun go orc` walks to a stop.
@@ -538,8 +540,12 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   When you see a party member land a vulnerability, the status bar shows an estimated
   countdown. Hover for the caster and monster. The attack key skips the same vulnerability
   while the timer runs if the monster can be identified unambiguously.
-  `zt on` skips `servant` and numbered forms like `servant 2` while a
-  necromancer's Dark servant is in the room. This applies to party calls and run targets too.
+  `zt on`, party calls and runs skip pets, summons and minions. If a follower might
+  answer to `bear` or `servant`, that word and numbered forms like `bear 2` are skipped too.
+  Use `look` after the follower leaves to refresh the list.
+  Rangers can type `use beast speech at only listen to your name`. Once your pet confirms
+  and the room shows it following you, its species word can pick a wild animal again
+  if no other follower shares it. The pet's name stays excluded.
   A monster listed only by its looks learns its name when it dies in a fight, and a
   KYA teaches the word you cast it at. A KYA of a monster with a vulnerability on it (yours, or
   one you saw land: another abjurer's rune, a golden spear, shatter wards) keeps everything but its
@@ -594,9 +600,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   combat messages. The warning shows the likely ability, whether it may affect an area,
   the estimated time to land and observed damage when known. A monster whose only known
   spells are heals gets a dim warning.
-- Pets that arrive with their owner's name stay out of the NPC list. A one-word arrival that
-  could be a player stays out of targeting until identified. After this update, ZombieUI learns
-  player names afresh from room listings.
+- Ranger pets stay out of the NPC list even when the room omits their owner.
+  Old follower sightings are removed. Your notes and corrections are kept.
+  A one-word arrival that could be a player stays out of targeting until identified.
 - After each monster in a room listing ZombieUI writes what it knows: target word, exp, hits a
   round, how hard it hits you, least resisted type, immunities, alignment and the gold its corpse
   gave you on average (counted when the coins go from the corpse into your cash, not a bag; kills
