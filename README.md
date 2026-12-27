@@ -91,12 +91,14 @@ button shows the city's own plan with you on it.
   no reference square is known. The walking route can be longer.
   Use `zmap entrance X,Y <name>` to name one and `zmap entrance clear X,Y` to remove its name.
 - **Room spacing** leaves more space for crowded junctions and dead ends, including in Fiends.
+  In Stonemen Village, the paths to the trolls and Ffor's gate have room to pass each other.
   A longer line can still be a single step.
 - **Repairing a map** starts with `zmap repair` in a mapped room. Check the preview before
   using `zmap repair apply`. It saves a backup and applies the changes shown. A layout fix
   can straighten several exits by moving a crowded branch of rooms together, even where
   stairs skip a level on the map.
   It can also widen a loop of streets to make room for buildings inside it.
+  The preview lists any dead ends that stay in place but need a correction to their recorded position.
   If no repair is safe, the preview lists up to four conflicts with room numbers. A single
   crooked exit can cross several others. Rooms marked fixed include gateways, rooms with
   command exits and rooms you may have moved by hand.
@@ -116,6 +118,8 @@ button shows the city's own plan with you on it.
   City plans, fixed layouts and areas mapped by position are skipped.
 - **Cities** (ZombieCity, Ravenkall, Acir's Spire, and any other once you type `map` there) are
   laid out on the game's own city map, which the map panel shows while you are on a street.
+  In Ravenkall's sewers, if an invisible force throws you back and the same room and exits
+  appear again, your map marker stays put.
 - **Terrain grids:** areas that show a terrain window around you (ZombieCity's booths as `booth X Y`, the Castle Area,
   Corn Fields, Savannah, Darkwater, Dwarf Valley, Eldoria and more) are drawn as a grid, and
   `goto savannah 5 3` walks to a square. When following a party, type `look` to check your
