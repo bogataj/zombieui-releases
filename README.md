@@ -77,6 +77,9 @@ button shows the city's own plan with you on it.
 - **Map zoom** fits the visible floor in 2D and keeps your marker in view as you walk.
   Large floors show the rooms around you. If you use the mouse wheel, that zoom lasts
   until you leave the area. Click **◎** or type `zmap center` to fit the map sooner.
+- **The outworld map** wraps at each edge. You can click a square on the opposite
+  side to walk there. Routes, entrance distances and landmark directions can all
+  take the shorter way across an edge.
 - **Exploring:** `zmap next` walks to the nearest exit you haven't tried and tries it. It
   opens closed doors on the way. If a guard or lock stops you, the next press tries elsewhere.
   `zmap next blocked` shows what stopped you, and `zmap next retry` tries those again.
@@ -97,6 +100,9 @@ button shows the city's own plan with you on it.
   for the two forge chambers drawn below the southern wall.
   In Revelstone, if the High Lord's chamber shows the exits of the Close, check the
   preview for three duplicate chambers and the room names along the hall.
+  In Tyrir, the streets leave room for the castle. If a second main hall appears,
+  check the preview for duplicates along the route back to the gates. The east and
+  west reception halls stay separate.
   A repeated path can be merged when the turns, descriptions and exits agree.
   Each merge removes the first room number shown and carries its visits and sightings to the
   second. Saved places and runs that use the first number block the merge. A suspected false
@@ -411,8 +417,10 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   While your cloud from `beckon darkness at 10` lasts, `rb` skips ordinary Darkness.
   `focus on darkness` boosts the cloud. Moving can break focus, and `break focus`
   ends it without dismissing the cloud. `zvampire` shows pending cloud commands
-  and the last confirmed reply separately. After `bite guard`, the combat display
-  waits for a matching opponent in the same room. See `zhelp vampire`.
+  and the last confirmed reply separately. Type `bite` to use your current kill
+  target (`zt`), including the target at a run stop. `bite guard` overrides it
+  for that bite only. The combat display waits for a matching opponent in the
+  same room. See `zhelp vampire`.
 - **Samurai.** `zsamurai sync` reads the glove with `shelp`. The **BUFFS** card shows life
   and spell points in the Warglove heading. Each art has its own row. A dim bar
   shows Kenjutsu recovery. A `~` marks an estimate.
