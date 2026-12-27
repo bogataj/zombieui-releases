@@ -94,7 +94,13 @@ button shows the city's own plan with you on it.
   A longer line can still be a single step.
 - **Repairing a map** starts with `zmap repair` in a mapped room. Check the preview before
   using `zmap repair apply`. It saves a backup and applies the changes shown. A layout fix
-  moves rooms. In Maestar, the pier ladder leads down to the frozen sea. A repair can move
+  can straighten several exits by moving a crowded branch of rooms together, even where
+  stairs skip a level on the map.
+  It can also widen a loop of streets to make room for buildings inside it.
+  If no repair is safe, the preview lists up to four conflicts with room numbers. A single
+  crooked exit can cross several others. Rooms marked fixed include gateways, rooms with
+  command exits and rooms you may have moved by hand.
+  In Maestar, the pier ladder leads down to the frozen sea. A repair can move
   the ice and connected inlets below the pier while keeping room numbers and exits.
   In Barbarian Village, the repair can shift the village one square north to make room
   for the two forge chambers drawn below the southern wall.
