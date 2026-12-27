@@ -120,6 +120,13 @@ button shows the city's own plan with you on it.
   Corn Fields, Savannah, Darkwater, Dwarf Valley, Eldoria and more) are drawn as a grid, and
   `goto savannah 5 3` walks to a square. When following a party, type `look` to check your
   position against the terrain. If several squares look alike, the map waits for more clues.
+- **Neckbreaker Desert, Shadizar and Arrakis** are on the starter map. Some paths
+  skip a square or take a different route back. In the torchlit hallway on Arrakis,
+  type `push wall` to cross the hidden passage.
+- **Fedaykin Barracks** has a 44-square grid. Use `goto fedaykins 2 9` to reach
+  the entrance square inside the barracks. From Neckbreaker Desert the route crosses
+  the portal to Arrakis, a waterless desert. Guards may block the way.
+  Older barracks rooms stay in a separate legacy area.
 - **Local map** shows your trail in an uncharted field or after following between unknown rooms.
   The first position is `0, 0`. The numbers increase east and south. `*` marks you and `?`
   marks a step where you haven't seen the terrain. After a step without a direction, type
