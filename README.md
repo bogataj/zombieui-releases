@@ -95,6 +95,8 @@ button shows the city's own plan with you on it.
   the ice and connected inlets below the pier while keeping room numbers and exits.
   In Barbarian Village, the repair can shift the village one square north to make room
   for the two forge chambers drawn below the southern wall.
+  In Revelstone, if the High Lord's chamber shows the exits of the Close, check the
+  preview for three duplicate chambers and the room names along the hall.
   A repeated path can be merged when the turns, descriptions and exits agree.
   Each merge removes the first room number shown and carries its visits and sightings to the
   second. Saved places and runs that use the first number block the merge. A suspected false
