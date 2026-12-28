@@ -145,6 +145,10 @@ button shows the city's own plan with you on it.
   use `zmap via press opal` the first time. It sends the command and links where it leads.
   If the game shows no room, type `look` to place the destination. On later visits,
   typing `press opal` follows the link saved in the room you leave.
+- **Kingdom of Fire** – Use `zmap via swing liana` the first time you swing to the
+  northern tree. Both branches stay on the same level. In the crypt, the upper
+  corridor takes two steps between junctions and the lower route takes four.
+  The longer lines on the upper route leave room for the mausoleum.
 - **Village gate and forest path** – Use `zmap via say friend` at the steel gate.
   The dwarf pushes you through, so skip the extra northeast step. At the bend outside
   the wall, `zmap via follow path` leads southeast into the forest. Both crossings
