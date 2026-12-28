@@ -104,6 +104,20 @@ button shows the city's own plan with you on it.
   command exits and rooms you may have moved by hand.
   In Maestar, the pier ladder leads down to the frozen sea. A repair can move
   the ice and connected inlets below the pier while keeping room numbers and exits.
+  In Mangroves, explore new whirlpools in verbose mode. In brief, the vortex title
+  only confirms a known step. In the seven-way whirlpool near the cliffs, northeast
+  leads to a pool southeast of you. If the route back to the cliffs appears twice,
+  check the preview for six pairs and a one-way shortcut. A sideways step underwater
+  can also surface in a whirlpool. The way back stays on the surface.
+  The islands and slopes have separate levels above the channels. Explore the root
+  paths before entering the hidden chambers. Their compass exits lead back to the
+  paths. The long lines northwest onto the western basalt and north off the northern
+  slopes each take one step. On the eastern basalt, southeast can land due south.
+  Check the four exits by the charred tree before merging.
+  Repair can separate the two northern dive sites, place caves below three diving
+  levels and merge repeated rooms at the root crossing, the channel bend and the
+  northern slopes. In the submerged tunnel, one east or west step joins the two
+  branches of the fork.
   In Barbarian Village, the repair can shift the village one square north to make room
   for the two forge chambers drawn below the southern wall.
   In Revelstone, if the High Lord's chamber shows the exits of the Close, check the
@@ -149,6 +163,9 @@ button shows the city's own plan with you on it.
   northern tree. Both branches stay on the same level. In the crypt, the upper
   corridor takes two steps between junctions and the lower route takes four.
   The longer lines on the upper route leave room for the mausoleum.
+  At the lava river, `zmap via cross river` attempts the crossing. The lava can kill.
+  On the return, `cross river` takes you back to the original bank on the map
+  even when the game shows only its short name.
 - **Village gate and forest path** – Use `zmap via say friend` at the steel gate.
   The dwarf pushes you through, so skip the extra northeast step. At the bend outside
   the wall, `zmap via follow path` leads southeast into the forest. Both crossings
