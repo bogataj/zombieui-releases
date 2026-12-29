@@ -312,6 +312,11 @@ stop from wherever you are, but walking on and fighting stay with you.
   is missing, the round still counts for time. The XP rate uses only rounds with usable readings.
 - `zrun danger captain stun` notes what a monster does (stun, aggro, hunts, summons, poison,
   blind, hits, party) at every stop it is a target. The tags go along when you share the run.
+- `zrun danger captain aggro` marks the captain as aggressive for this run. At those stops,
+  **numpad \*** (`kk`) uses your follow-up instead of an opener that needs surprise, such as
+  Kiru or Battlecry. A configured vulnerability still comes first. Use `zrun danger captain aggro off`
+  to remove the tag. A mark from `znpc captain aggro on` applies wherever you meet that NPC.
+  **Shift+numpad \*** (`ki`) still requests the opener.
 - `zrun optional captain` marks a monster you may leave standing, such as one that is too hard
   to fight solo.
 - If a guard that stopped you before stands in the way to the next stop, the first press warns
