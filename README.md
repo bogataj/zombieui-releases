@@ -159,6 +159,8 @@ button shows the city's own plan with you on it.
   use `zmap via press opal` the first time. It sends the command and links where it leads.
   If the game shows no room, type `look` to place the destination. On later visits,
   typing `press opal` follows the link saved in the room you leave.
+- **Maestar** – Once the passage to Dirke is mapped, walks search the food storage
+  before entering. If entry fails, the walk stops there. Existing runs need no extra stop.
 - **Kingdom of Fire** – Use `zmap via swing liana` the first time you swing to the
   northern tree. Both branches stay on the same level. In the crypt, the upper
   corridor takes two steps between junctions and the lower route takes four.
@@ -390,6 +392,10 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - **Loadouts** decide what the number pad casts: **\*** attacks, **shift+\*** opens a fight,
   **.** rebuffs, **ctrl+.** heals. Build one with `zload build`. Each reinc can have several.
   `zload` shows just your active loadout, with one numbered row per buff. Use `zload unbuff 1` to remove the first buff.
+  Click ↑ or ↓ in `zload` or `zload details` to move a buff one row, or type `zload move 3 1` to put buff 3 first.
+  Each move saves the order for this loadout. Pressing `rb` then takes the first eligible buff in the list.
+  Use `zload order priority` to restore the usual priorities and `zload order list` to follow the list again.
+  Both keep the numbered rows in place.
   Use `zload details` for XP limits, chains and buff timers. Stacks show how many are up
   and how many you keep, so `1/2` means one more is needed. A `~` marks an estimated time.
   Click an ability name for details or `[?]` for in-game help.
@@ -653,8 +659,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   combat messages. The warning shows the likely ability, whether it may affect an area,
   the estimated time to land and observed damage when known. A monster whose only known
   spells are heals gets a dim warning.
-- Ranger pets stay out of the NPC list even when the room omits their owner.
-  Old follower sightings are removed. Your notes and corrections are kept.
+- Ranger pets and known Troll followers stay out of the NPC list even when the room omits their owner.
+  The palm tree ring counts as a player disguise. A Shadow's copy can still look exactly like a real NPC.
+  Old follower and palm tree sightings are removed. Your notes and corrections are kept.
   A one-word arrival that could be a player stays out of targeting until identified.
 - After each monster in a room listing ZombieUI writes what it knows: target word, exp, hits a
   round, how hard it hits you, least resisted type, immunities, alignment and the gold its corpse
