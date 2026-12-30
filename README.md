@@ -71,7 +71,8 @@ Outside and up floats above the gauges. The other outside directions use a separ
 ZombieMUD sends no map data, so ZombieUI reads every room from the game's text. With
 `zmap on`, each room you step into from a known room is added to the map. Right-click the map
 for walking there or telling the mapper where you are. The **⋯** button above it switches to
-Mudlet's 3D map (and its style and angle) and opens the layout editor. In a city, the **city**
+Mudlet's 3D map (and its style and angle) and opens the layout editor. On a narrow map,
+**⋯** also holds the controls that no longer fit beside the title. In a city, the **city**
 button shows the city's own plan with you on it.
 
 - **Map zoom** fits the visible floor in 2D and keeps your marker in view as you walk.
@@ -882,13 +883,41 @@ Only intervals after that reset count toward estimates.
   stun), die or reconnect, even when nothing is said meanwhile; a stun your inner strength, stun resistance or iron will stops shows
   only briefly as **STUN ATTEMPT**. Stun and recovery messages are highlighted in the main window.
   The bar also shows poison and scars.
-- `zui layout` rearranges the cards, map and chat around the main window. A card is only as
-  tall as what it shows, and the map or chat takes the rest (`zui layout fit off` to turn it off).
-  Use `zui layout edit` to drag blocks, tabs and dividers. Double-click a divider to give both
-  sides equal room. Drag a block onto **hide** to put it on the editor bar, then drag it back
-  when you need it. The arrows on the bar show more hidden blocks.
-  `zui layout undo` and `zui layout redo` work across mouse and command changes, up to ten
-  steps, even after you click **done**.
+- `zui layout edit` opens the layout editor. In the default tiled layout, drag the blue edge
+  beside the game to resize a whole sidebar. The readout shows its width in pixels and how
+  many columns of game text will fit. Drag a gold divider to share space between neighbours
+  or double-click it to give them equal room. Click **done** to keep your edits or **cancel**
+  to restore the layout and undo history you started with. Hold **Shift** during a drag
+  to skip snapping. When editing ends, short cards give spare space to the map, chat
+  and BUFFS. Buffs appearing or expiring leave the panel sizes alone, including PARTY
+  while grouped. Use `zui layout fit off` to keep every row at its chosen share.
+- Save a layout with `zui layout save combat` or click **layouts** and **+ save**, type a
+  name and press Enter. Click a name under **layouts** or in `zui layout list` to switch.
+  `zui layout load combat` does the same. **Edited** (or `*` on a narrow window) means
+  your layout differs from the named copy. **Done** keeps your current arrangement.
+  Click **update** or use `zui layout replace combat` to replace the saved copy.
+  Use `zui layout delete combat` to remove it. Saved copies belong to this
+  profile. **Cancel** leaves changes to saved copies in place.
+- Click **free** or type `zui layout free on` to move panels independently. Drag a panel by
+  its body and resize it by a blue edge or corner. With **snap** on, blue guides line up
+  edges. An outline marks a matching width (W) or height (H). The green preview shows the
+  largest clear space for game text and how many
+  columns will fit. A red preview means the panel will stay where it was.
+  `zui layout` shows each panel's position and size. For an exact placement in pixels,
+  `zui layout place stats 20 300 220 180` puts STATS 20 pixels from the left and 300 from
+  the top, 220 wide and 180 tall, if that space is clear. Use `zui layout free off` for tiles.
+- Right-click or Ctrl-click the body of each free panel you want to move together.
+  Drag any selected panel. One **undo** reverses the whole move. Click the selection
+  count to clear it. A tab group counts as one panel.
+- Double-click a free panel to restore its tiled position and size. For example,
+  `zui layout reset stats` restores the STATS panel, including any tabs. If another panel
+  occupies that spot, both stay where they are. **Reset** and `zui layout reset` restore
+  the default arrangement and keep the panel font. Use `zui layout font reset` to
+  return to the default text size.
+- Drag a tab by its name to pull it out, or drop it on another header to join that panel.
+  Drag a block onto **hide** to put it on the editor bar, then drag it back when you need it.
+  The arrows on the bar show more hidden blocks. `zui layout undo` and `zui layout redo`
+  work across mouse and command changes, up to ten steps, even after you click **done**.
 - `zui chat` lists the feeds and channels. Tells and speech from recognized NPCs stay in
   the main window only. Use `zui chat sales Trade` to give sales its own tab, or
   `zui chat scrollbar on` to show scrollbars. From the third time a player repeats a
