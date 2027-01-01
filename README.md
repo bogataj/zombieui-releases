@@ -325,6 +325,8 @@ stop from wherever you are, but walking on and fighting stay with you.
   is missing, the round still counts for time. The XP rate uses only rounds with usable readings.
 - `zrun danger captain stun` notes what a monster does (stun, aggro, roamer, hunts, summons, poison,
   blind, hits, party) at every stop it is a target. The tags go along when you share the run.
+  **ROAMER** means the monster moves between rooms. It appears beside the target.
+  If the monster also attacks on sight or hunts you, those actions still get a warning.
 - `zrun danger captain aggro` marks the captain as aggressive for this run. At those stops,
   **numpad \*** (`kk`) uses your follow-up instead of an opener that needs surprise, such as
   Kiru or Battlecry. A configured vulnerability still comes first. Use `zrun danger captain aggro off`
@@ -487,9 +489,12 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   `zsamurai` shows costs and shuriken availability. `zsamurai weapons` requests `daimyo`.
   Use `eq` to check wielding and `zsamurai detail` for both weapons, their enchantments
   and the last results of Kiru, Throw, charging and the glove arts.
-  Each press of `zsamurai refresh` tries one ready art, checking `sspirit`, `skenjutsu`
-  and `smwalk` in that order. To include them in `rb`, use `zload buff sspirit`,
-  `zload buff skenjutsu` and `zload buff smwalk`. Charging stays on `scharge`.
+  In step 3 of `zload build`, choose which arts to keep on yourself with `rb`,
+  even before `shelp`. The choices are Inner Spirit (`sspirit`), Kenjutsu (`skenjutsu`)
+  and Magical Walking (`smwalk`). You can also use the command or art name, as in
+  `zload buff sspirit` or `zload unbuff Inner Spirit`. Saving costs no points.
+  Each press of `rb` tries one due entry. `zsamurai refresh` checks all three arts in
+  the order above and tries the first ready one. Charging stays on `scharge`.
   Water walking from `smwalk` lasts as long as Magical walking. If you rely on it to
   cross water, follow the glove timer. Repeated Water walking bars in the game count as one effect.
   In a Lua key, `zui.loadout.rebuffExcept({sspirit=true})` skips Spirit for one
