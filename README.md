@@ -539,6 +539,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
     covers splitting, preservation, enchanting, raising a servant and assembling a Frankenstein.
 - **Ogre mages with parallel process:** a spell and a skill going on at once each get a chip, and
   each chip goes when its own ability ends. With `zload dual on`, **\*** sends whichever of the two isn't going.
+  With `zload vuln after`, one press of **\*** sends your first attack and then your vulnerability, so
+  that attack keeps its full damage. Your XP limits still apply, and a vulnerability that fails is
+  cast again on the next press. `zload vuln first` restores the usual order.
 - **Buffs on your party:** `zload buff iron will at tank` (or `at party`) keeps a buff up on
   others. The PARTY card counts down the estimated time. A grey `?` means the timer ran out and
   the buff's status is unknown. `zbuffs` shows the next buff and target for `rb`, even when
