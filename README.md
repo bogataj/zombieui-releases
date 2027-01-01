@@ -629,6 +629,9 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   Samurai can use `zloot corpse sdrain` to drain life force. This also sets the corpse action
   for `zcorpse` (**ctrl+numpad \***), even with `zloot off`.
   One-hit kills can qualify through a recognized finishing attack or a personal XP award.
+  A Samurai's Headcut can count for loot and runs before the first round. After `kill all`
+  or `k all`, the next prompt can confirm a Tameshivar kill by XP when you're alone with
+  one kind of monster, even if several are present.
   Alone or in a party of one with the game's autoloot on `own`, loot taken from a fresh corpse also
   shows that the kill was yours.
   Settings without a role are shared defaults. Use `zloot solo corpse tineat` for a party of one
