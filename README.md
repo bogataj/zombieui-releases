@@ -203,6 +203,13 @@ More: `zhelp map`.
   At an ordinary mapped door, the walk sends `open` and the crossing together even if the
   door was open last time. If you type `zstop` or something blocks the way, moves already
   sent can still go through.
+- In Eldoria, `goto` and runs say the word at a locked gate and wait for the click
+  before opening it. Closed gates only need opening. The Verdant Grove entrance
+  needs the enchanted branch if locked.
+  Once you have mapped both legs of the rune portal, the walk uses the runes on
+  the way to Arcane Echoes. It stops for the guardian or an activation it cannot
+  verify. Clear the guardian or wait for the portal to go dark, then use `look`
+  and repeat your walk.
 - On the mapped route into Varalor, the walk asks for a flute on the southern shore,
   picks it up and plays it at the mushroom patch. It checks where you landed with
   `look` before heading into the village.
@@ -265,9 +272,12 @@ stop from wherever you are, but walking on and fighting stay with you.
   `zrun load ghosts`. You can also give the filters directly with
   `zrun fromnpc ghosts area here is undead align evil has target`.
 - Each matching mapped room or grid square becomes one stop. For example, try `znpc 50k-200k`
-  and then `zrun fromnpc hunt`. Both preview and save use the same route search as
-  `zrun optimize`. The first stop stays first. ZombieUI tries nearby stops together and
-  reports the move count for the best order it found. Large searches can take a while.
+  and then `zrun fromnpc hunt`. Both preview and save look for the round with the fewest
+  moves and report the count. The round finishes an area before the next, goes around known
+  guards where it can and starts at the entrance of the first area, counting the walk in. It
+  ends at the last kill. To count the way out too, set where the run ends with `zrun end`.
+  A chained run goes on to the next one, so its end never counts. `zrun optimize` does the
+  same for runs you recorded. Large searches can take a while.
   Saving leaves your current run in place and never overwrites a file.
 - Targets count however many are there when you arrive. Another NPC with the same target
   word and a different room listing stays outside the search. Without a recorded target
@@ -313,7 +323,7 @@ stop from wherever you are, but walking on and fighting stay with you.
   Timing starts at stop 1. Rounds with skips still appear in your history. Only full rounds
   count toward your fastest time and averages. If XP falls between stops or either endpoint
   is missing, the round still counts for time. The XP rate uses only rounds with usable readings.
-- `zrun danger captain stun` notes what a monster does (stun, aggro, hunts, summons, poison,
+- `zrun danger captain stun` notes what a monster does (stun, aggro, roamer, hunts, summons, poison,
   blind, hits, party) at every stop it is a target. The tags go along when you share the run.
 - `zrun danger captain aggro` marks the captain as aggressive for this run. At those stops,
   **numpad \*** (`kk`) uses your follow-up instead of an opener that needs surprise, such as
@@ -616,6 +626,8 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   Samurai can use `zloot corpse sdrain` to drain life force. This also sets the corpse action
   for `zcorpse` (**ctrl+numpad \***), even with `zloot off`.
   One-hit kills can qualify through a recognized finishing attack or a personal XP award.
+  Alone or in a party of one with the game's autoloot on `own`, loot taken from a fresh corpse also
+  shows that the kill was yours.
   Settings without a role are shared defaults. Use `zloot solo corpse tineat` for a party of one
   and `zloot tank corpse none` to skip the built-in corpse action when you lead others. Use `zloot member on` to
   enable your settings when someone else leads. `zhelp zloot` shows how to set destinations and
@@ -647,7 +659,10 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   by default. You can check your autoloot setting with `set`. Use `zparty member autoloot keep`
   to leave it unchanged when you join.
   Passing the lead changes only short score. A promotion by another player leaves both
-  settings alone. `zparty auto off` cancels waiting changes.
+  settings alone. When you end up alone or the last one in the party, or log in alone,
+  autoloot goes back to `own` if that is your choice, so you loot only your own kills.
+  Use `zparty alone autoloot keep` or `zparty tank autoloot keep` to prevent that.
+  `zparty auto off` cancels waiting changes.
 - **Party announcements.** `zsay` shows your channels and marks the current group. Use
   `zsay dropped` to check buff drops or `zhelp zsay` for all kinds and examples. Only you see
   `here`. Everyone in the room sees `think`. By default, everything stays private when alone
@@ -693,7 +708,11 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
 - `znpc lexis immune asph off` hides that immunity. Use `on` to confirm it or `auto` to use
   the readings again. `znpc lexis least phys`, `znpc lexis most asph`, `znpc lexis target lord`
   and `znpc lexis align good` work the same way with a value or `auto`. The flags `aggro`,
-  `hunts` and `undead` take `on`, `off` or `auto`. Use `note -` to remove a note.
+  `roamer`, `hunts` and `undead` take `on`, `off` or `auto`. Use `note -` to remove a note.
+- `znpc golem roamer on` marks a monster that moves between rooms. The mark follows its
+  full name in room listings and runs. It leaves the attack key unchanged.
+  Use `znpc find area here is roamer` to list roamers or `zrun danger golem roamer`
+  to mark targets just for the current run.
 - **Clear** forgets learned data and keeps corrections. `znpc lexis clear resists asph immune`
   removes just that band. Leave off `immune` for all asphyxiation bands or use
   `znpc lexis clear resists` for all bands. Rankings are separate. `clear most asph` removes
@@ -716,6 +735,10 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   name before the filters. An area can be a unique part of its name or `here`. Double quotes let
   a name contain a filter word. Dates in area results are the last sightings in that area. Exp
   comes from the NPC record.
+- **Search several areas** with commas, as in `znpc 50k-300k area maestar, tyrir`. To leave
+  areas out, use `znpc 50k-300k not area maestar, tyrir`. An NPC also seen elsewhere stays in
+  the list, but a run made from the search skips its rooms in those areas. `here` works too.
+  `zrun fromnpc hunt 50k-300k not area maestar, tyrir` saves the run in one step.
 - `znpc gold` lists average corpse gold, richest first. Try `znpc gold 1k+ no undead`,
   `znpc gold 500-2k`, `znpc gold <500` or `znpc gold 750` for an exact amount.
   Plain kills take priority. A star in Gold marks a money luck average used when there
@@ -732,7 +755,7 @@ Necropolis's monsters turn up anywhere, so instead of stops a sweep walks one fl
   `align good` includes Angelic. Use `align good,neutral` for either group, `align "very evil"`
   for one exact reading or `align unknown` for missing readings. Your corrections take priority.
   `not undead` excludes marked undead, so unmarked monsters still match. You can also use
-  `is` and `not` with `aggro` and `hunts`.
+  `is` and `not` with `aggro`, `roamer` and `hunts`.
 - `znpc find area here seen 7d visits 3 kills 1 sort seen` checks each room separately.
   The NPC must have been seen there in the last week and on at least three visits in total,
   with at least one kill there. Combine `has room` for mapped locations with `has target`,
